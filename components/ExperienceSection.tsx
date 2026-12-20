@@ -449,7 +449,7 @@ export function ExperienceSection({ experience, isPrint = false, printBudget, ro
                       )}
                     </div>
 
-                    <p style={{ fontSize: 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "2px 0 4px" }}>{companyStart} – {getText(firstRole.end || messages?.cv?.present || "Presente")}{companyDuration && <span style={{ opacity: 0.75 }}> · ({companyDuration})</span>}{firstRole.location && ` • ${firstRole.location}`}</p>
+                    <p style={{ fontSize: isPrint ? 9 : 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "2px 0 4px" }}>{companyStart} – {getText(firstRole.end || messages?.cv?.present || "Presente")}{companyDuration && <span style={{ opacity: 0.75 }}> · ({companyDuration})</span>}{firstRole.location && ` • ${firstRole.location}`}</p>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: 6, position: "relative" }}>
                       {exp.roles.map((role, idx) => (
@@ -465,7 +465,7 @@ export function ExperienceSection({ experience, isPrint = false, printBudget, ro
 
                           <div>
                             <h4 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>{getText(role.role)}</h4>
-                            <p style={{ fontSize: 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "2px 0" }}>{role.start} – {getText(role.end || messages?.cv?.present || "Presente")}{(() => { const d = formatDuration(role.start, rawDate(role.end), locale); return d ? <span style={{ opacity: 0.75 }}> · ({d})</span> : null; })()}</p>
+                            <p style={{ fontSize: isPrint ? 9 : 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "2px 0" }}>{role.start} – {getText(role.end || messages?.cv?.present || "Presente")}{(() => { const d = formatDuration(role.start, rawDate(role.end), locale); return d ? <span style={{ opacity: 0.75 }}> · ({d})</span> : null; })()}</p>
                             <RoleDescription text={getText(role.description)} summary={getText(role.summary)} fontSize={isPrint ? 10.5 : 13} isPrint={isPrint} printBudget={printBudget} roleKey={roleStorageKey(exp.company, role.start)} printState={roleStates?.[roleStorageKey(exp.company, role.start)]} labels={labels} />
                           </div>
                         </div>
@@ -487,7 +487,7 @@ export function ExperienceSection({ experience, isPrint = false, printBudget, ro
                         </a>
                       )}
                     </div>
-                    <p style={{ fontSize: 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "0 0 4px" }}>
+                    <p style={{ fontSize: isPrint ? 9 : 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "0 0 4px" }}>
                       {exp.roles[0].start} – {getText(exp.roles[0].end || messages?.cv?.present || "Presente")}{companyDuration && <span style={{ opacity: 0.75 }}> · ({companyDuration})</span>}{exp.roles[0].location && ` • ${exp.roles[0].location}`}
                     </p>
                     <RoleDescription text={getText(exp.roles[0].description)} summary={getText(exp.roles[0].summary)} fontSize={isPrint ? 10.5 : 13} isPrint={isPrint} printBudget={printBudget} roleKey={roleStorageKey(exp.company, exp.roles[0].start)} printState={roleStates?.[roleStorageKey(exp.company, exp.roles[0].start)]} labels={labels} />
