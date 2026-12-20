@@ -8,6 +8,7 @@ export { HotspotImage } from "./HotspotImage";
 export { NetworkGraph } from "./NetworkGraph";
 export { MultiCamTracking } from "./MultiCamTracking";
 export { WarehouseCongestion } from "./WarehouseCongestion";
+export { IframeDemo } from "./IframeDemo";
 export { DemoRenderer, hasProjectDemo } from "./DemoRenderer";
 export type { DemoBaseProps, DemoMedia, Homography, WarehouseScene, WarehouseBox, WarehouseRoi } from "./types";
 export type { Hotspot } from "./HotspotImage";

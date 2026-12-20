@@ -309,16 +309,16 @@ function RoleDescription({
     const printResolved: RoleState = printState ?? defaultState;
     if (printResolved === "empty") return null;
     if (printResolved === "summary" && hasSummary) {
-      return <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.4, margin: 0 }}>{summary}</p>;
+      return <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.25, margin: 0 }}>{summary}</p>;
     }
     // "full" ignores the budget; "cut"/default uses the page auto-fit budget.
     const budget = printResolved === "full" ? Infinity : printBudget ?? Infinity;
     if (!hasBullets) {
-      return <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.4, margin: 0 }}>{renderBudgeted(budget) as string}</p>;
+      return <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.25, margin: 0 }}>{renderBudgeted(budget) as string}</p>;
     }
     const shownBullets = renderBudgeted(budget) as string[];
     return (
-      <div style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.4 }}>
+      <div style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.25 }}>
         {lead && <p style={{ margin: 0 }}>{lead}</p>}
         <ul style={{ margin: lead ? "3px 0 0" : 0, paddingLeft: 14, listStyleType: "disc" }}>
           {shownBullets.map((b, i) => (

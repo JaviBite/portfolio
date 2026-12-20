@@ -18,6 +18,7 @@ const projectColors: Record<string, string> = {
   "personal-selfhosted": "#ec4899",
   "garmin-mood": "#14b8a6",
   "portfolio": "#8b5cf6",
+  "turing-rag-medical": "var(--accent-cyan)",
 };
 
 const projectIcons: Record<string, { icon: string; fill?: boolean }> = {
@@ -29,6 +30,7 @@ const projectIcons: Record<string, { icon: string; fill?: boolean }> = {
   "personal-selfhosted": { icon: "storage", fill: false },
   "garmin-mood": { icon: "mood", fill: false },
   "portfolio": { icon: "language", fill: false },
+  "turing-rag-medical": { icon: "medical_services", fill: false },
 };
 
 // Constantes de estilo para el layout

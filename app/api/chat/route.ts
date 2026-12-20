@@ -3,7 +3,7 @@ import rawData from "@/lib/data.json";
 
 // Sanitize data.json - remove private fields before sending to the model
 function getSanitizedData() {
-  const { profile, experience, education, projects, homelab } = rawData;
+  const { profile, experience, education, projects, homelab, certifications } = rawData;
 
   return {
     profile: {
@@ -21,6 +21,7 @@ function getSanitizedData() {
     },
     experience,
     education,
+    certifications,
     projects: projects.map(({ id, client, tag, start, end, description, stack }) => ({
       id,
       client,

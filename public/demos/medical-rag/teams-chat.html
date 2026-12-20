@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo · Medical Device Documentation Agent</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --bg-2: #ebe6dd;
+      --surface: #ffffff;
+      --border: rgba(0, 0, 0, .12);
+      --text: #221b14;
+      --text-2: #473a30;
+      --muted: #756b60;
+      --accent: #4bc4d9;
+      --accent-ink: #0e7490;
+      --accent-soft: rgba(75, 196, 217, .14);
+      --ok: #16a34a;
+      --bubble-user: #4bc4d9;
+      --bubble-user-ink: #08262d;
+      --dot: rgba(0, 0, 0, .05);
+    }
+    [data-theme="dark"] {
+      --bg: #201c15;
+      --bg-2: #27221b;
+      --surface: #2b2520;
+      --border: rgba(255, 255, 255, .16);
+      --text: #f7f3ee;
+      --text-2: #ddd5ca;
+      --muted: #c7bfb3;
+      --accent: #6dc0dc;
+      --accent-ink: #8fd8ee;
+      --accent-soft: rgba(109, 192, 220, .16);
+      --ok: #4ade80;
+      --bubble-user: #6dc0dc;
+      --bubble-user-ink: #0b1f26;
+      --dot: rgba(255, 255, 255, .05);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg-2);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-2);
+      color: var(--text);
+    }
+
+    .topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+    }
+    .avatar.sm { width: 24px; height: 24px; border-radius: 6px; }
+    .brand-text { min-width: 0; }
+    .name {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sub {
+      margin-top: 1px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 9px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .demo-badge {
+      flex-shrink: 0;
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .chat {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      justify-content: safe center;
+      gap: 10px;
+      padding: 16px 12px;
+      background-color: var(--bg-2);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .chat::-webkit-scrollbar { width: 4px; }
+    .chat::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .day {
+      align-self: center;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 8.5px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .msg { display: flex; align-items: flex-start; gap: 8px; animation: rise .28s ease both; }
+    .msg.user { justify-content: flex-end; }
+    .stack { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; max-width: calc(100% - 32px); }
+
+    .bubble {
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px 10px 10px 3px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .03);
+    }
+    .msg.user .bubble {
+      max-width: 84%;
+      border-color: transparent;
+      border-radius: 10px 10px 3px 10px;
+      background: var(--bubble-user);
+      color: var(--bubble-user-ink);
+      font-weight: 600;
+    }
+
+    .answer { width: 100%; padding: 9px 11px 10px; }
+    .answer-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 5px;
+      color: var(--accent-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .ok-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .answer p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text); }
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .source {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 5px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 9px;
+      line-height: 1.3;
+    }
+    .source svg { flex-shrink: 0; color: var(--accent-ink); }
+    .meta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 8.5px;
+      letter-spacing: .02em;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-height: 360px) {
+      .chat { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 14h6M12 11v6"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="name">Documentation Agent</div>
+          <div class="sub" data-i18n="botSub">Agente documental · Dispositivos médicos</div>
+        </div>
+      </div>
+      <span class="demo-badge" data-i18n="demo">SIMULADO</span>
+    </header>
+
+    <main class="chat" data-i18n-aria="chatAria" aria-label="Conversación de ejemplo">
+      <div class="day" data-i18n="today">Hoy</div>
+
+      <div class="msg user">
+        <div class="bubble" data-i18n="userQuestion">¿Dónde están los documentos de UK MDR?</div>
+      </div>
+
+      <div class="msg bot">
+        <div class="avatar sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 14h6M12 11v6"/></svg>
+        </div>
+        <div class="stack">
+          <div class="bubble answer">
+            <div class="answer-label"><span class="ok-dot"></span><span data-i18n="answerLabel">Respuesta</span></div>
+            <p data-i18n="answer">Los documentos de UK MDR están en la biblioteca de SharePoint del área de Calidad, en la carpeta «Regulatory Affairs / UK MDR». Allí están la declaración de conformidad, el expediente técnico y el plan de etiquetado.</p>
+            <div class="sources">
+              <span class="source">
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span data-i18n="source">SharePoint</span>
+              </span>
+            </div>
+            <div class="meta" data-i18n="sourceLine">Fuente: SharePoint</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const I18N = {
+        es: {
+          botSub: "Agente documental · Dispositivos médicos",
+          demo: "SIMULADO",
+          today: "Hoy",
+          userQuestion: "¿Dónde están los documentos de UK MDR?",
+          answerLabel: "Respuesta",
+          answer: "Los documentos de UK MDR están en la biblioteca de SharePoint del área de Calidad, en la carpeta «Regulatory Affairs / UK MDR». Allí están la declaración de conformidad, el expediente técnico y el plan de etiquetado.",
+          source: "SharePoint",
+          sourceLine: "Fuente: SharePoint",
+          chatAria: "Conversación de ejemplo"
+        },
+        en: {
+          botSub: "Documentation agent · Medical devices",
+          demo: "SIMULATED",
+          today: "Today",
+          userQuestion: "Where are the UK MDR documents?",
+          answerLabel: "Answer",
+          answer: "The UK MDR documents are in the Quality team's SharePoint library, in the “Regulatory Affairs / UK MDR” folder. There you'll find the declaration of conformity, the technical file and the labelling plan.",
+          source: "SharePoint",
+          sourceLine: "Source: SharePoint",
+          chatAria: "Sample conversation"
+        }
+      };
+
+      const params = new URLSearchParams(location.search);
+      let lang = params.get("lang") === "en" ? "en" : "es";
+      let theme = params.get("theme") === "dark" ? "dark" : "light";
+      const t = (key) => (I18N[lang] && I18N[lang][key]) || key;
+
+      function apply() {
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+          el.setAttribute("aria-label", t(el.dataset.i18nAria));
+        });
+      }
+
+      window.addEventListener("message", (e) => {
+        const d = e.data;
+        if (!d || typeof d !== "object") return;
+        if (d.type === "demo-theme") {
+          theme = d.value === "dark" ? "dark" : "light";
+          apply();
+        } else if (d.type === "demo-lang") {
+          lang = d.value === "en" ? "en" : "es";
+          apply();
+        }
+      });
+
+      apply();
+    })();
+  </script>
+</body>
+</html>

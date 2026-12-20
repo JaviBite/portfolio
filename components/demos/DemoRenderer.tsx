@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { CompareSlider } from "./CompareSlider";
+import { IframeDemo } from "./IframeDemo";
 import { ImagePanel, type DetectionBox } from "./ImagePanel";
 import { MultiCamTracking } from "./MultiCamTracking";
 import { NetworkGraph, type GraphEdge, type GraphNode } from "./NetworkGraph";
@@ -24,7 +25,8 @@ export type DemoConfig =
   | { type: "compare"; badge?: string; before?: DemoMedia; after?: DemoMedia; afterClean?: DemoMedia; toggleLabel?: string; initial?: number }
   | { type: "network"; badge?: string; nodes?: GraphNode[]; edges?: GraphEdge[] }
   | { type: "multicam"; badge?: string }
-  | { type: "warehouse"; badge?: string };
+  | { type: "warehouse"; badge?: string }
+  | { type: "iframe"; badge?: string; src: string; title?: string };
 
 /** Minimal shape the renderer needs from a project. */
 interface ProjectLike {
@@ -91,6 +93,9 @@ export function DemoRenderer({
     case "warehouse":
       return <WarehouseCongestion accent={accent} badge={demo.badge} />;
 
+    case "iframe":
+      return <IframeDemo src={demo.src} title={demo.title} accent={accent} badge={demo.badge} />;
+
     default:
       return null;
   }
@@ -102,4 +107,4 @@ export function hasProjectDemo(project: ProjectLike): boolean {
 }
 
 // Re-export generics so demos/index stays the single import surface.
-export { CompareSlider, VideoPanel, YouTubeEmbed, ImagePanel, NetworkGraph, MultiCamTracking, WarehouseCongestion, Slideshow };
+export { CompareSlider, VideoPanel, YouTubeEmbed, ImagePanel, NetworkGraph, MultiCamTracking, WarehouseCongestion, Slideshow, IframeDemo };

@@ -1,15 +1,27 @@
 {
   "profile": {
     "name": "JAVIER GIMÉNEZ GARCÉS",
-    "title": { "es": "Ingeniero Informático", "en": "Computer Science Engineer" },
+    "title": {
+      "es": "Ingeniero Informático",
+      "en": "Computer Science Engineer"
+    },
     "birthDate": "25-08-1998",
     "portrait": "/portrait.jpg",
-    "motto": { "es": "No veo problemas, solo soluciones", "en": "I don't see problems, only solutions" },
+    "motto": {
+      "es": "No veo problemas, solo soluciones",
+      "en": "I don't see problems, only solutions"
+    },
     "availability": {
       "status": "working",
-      "label": { "es": "Trabajando actualmente", "en": "Working currently" }
+      "label": {
+        "es": "Trabajando actualmente",
+        "en": "Working currently"
+      }
     },
-    "cvLastUpdated": { "es": "julio 2026", "en": "July 2026" },
+    "cvLastUpdated": {
+      "es": "diciembre 2026",
+      "en": "December 2026"
+    },
     "contact": {
       "email": "javiergimenezgarces@gmail.com",
       "linkedin": "https://linkedin.com/in/jgimenez",
@@ -17,11 +29,23 @@
       "website": "https://javigg-portfolio.vercel.app/",
       "location": "Zaragoza, España"
     },
-    "bio": { "es": "Soy un chico muy curioso, organizado e interesado por el aprendizaje automático, la informática gráfica y visión por computador, así como la realidad virtual o aumentada.", "en": "I'm a curious, organized guy interested in machine learning, computer graphics, computer vision, virtual and augmented reality." },
+    "bio": {
+      "es": "Soy un chico muy curioso, organizado e interesado por el aprendizaje automático, la informática gráfica y visión por computador, así como la realidad virtual o aumentada.",
+      "en": "I'm a curious, organized guy interested in machine learning, computer graphics, computer vision, virtual and augmented reality."
+    },
     "achievements": [
-      { "es": "1º Premio, Physicathon 2020", "en": "1st Prize, Physicathon 2020" },
-      { "es": "Top 25% Hashcode 2020", "en": "Top 25% Hashcode 2020" },
-      { "es": "Curso de Voluntariado", "en": "Volunteering Course" }
+      {
+        "es": "1º Premio, Physicathon 2020",
+        "en": "1st Prize, Physicathon 2020"
+      },
+      {
+        "es": "Top 25% Hashcode 2020",
+        "en": "Top 25% Hashcode 2020"
+      },
+      {
+        "es": "Curso de Voluntariado",
+        "en": "Volunteering Course"
+      }
     ]
   },
   "experience": [
@@ -31,14 +55,34 @@
       "website": "https://www.turingchallenge.com/",
       "roles": [
         {
-          "role": { "es": "Senior AI Engineer", "en": "Senior AI Engineer" },
+          "role": {
+            "es": "Senior AI Engineer",
+            "en": "Senior AI Engineer"
+          },
           "start": "Julio 2026",
           "end": null,
           "current": true,
           "location": "Zaragoza, España (Remote)",
-          "description": { "es": "", "en": "" },
-          "summary": { "es": "", "en": "" },
-          "stack": []
+          "description": {
+            "es": "- Lideré la entrega end-to-end al caer parte del equipo. - RAG de dispositivos médicos en SharePoint: Azure AI Search, MAF, Copilot Studio, Power Automate, Microsoft Foundry; evaluación con golden dataset y revisión humana. - Azure Monitor, Power BI y preventa/RFPs.",
+            "en": "- Led end-to-end delivery when part of the team dropped. - RAG for medical devices on SharePoint: Azure AI Search, MAF, Copilot Studio, Power Automate, Microsoft Foundry; evaluation with golden dataset and human review. - Azure Monitor, Power BI dashboards and pre-sales/RFPs."
+          },
+          "summary": {
+            "es": "Lideré la entrega de un proyecto RAG documental agente para dispositivos médicos (SharePoint, Azure AI Search, MAF, Copilot Studio/Foundry) con evaluación y observabilidad; dashboards en Azure y Power BI, y preventa/RFPs.",
+            "en": "Led delivery of an agentic document RAG project for the medical-devices sector (SharePoint, Azure AI Search, MAF, Copilot Studio/Foundry) with evaluation and observability; Azure and Power BI dashboards, plus pre-sales/RFPs."
+          },
+          "stack": [
+            "RAG",
+            "Agentes",
+            "MAF",
+            "Azure AI Search",
+            "Copilot Studio",
+            "Power Automate",
+            "Microsoft Foundry",
+            "Azure Monitor",
+            "Power BI",
+            "SharePoint"
+          ]
         }
       ]
     },
@@ -48,14 +92,29 @@
       "website": "https://multiversecomputing.com",
       "roles": [
         {
-          "role": { "es": "AI Solution Engineer | Ingeniero de Preventa", "en": "AI Solution Engineer | Pre-sales Engineer" },
+          "role": {
+            "es": "AI Solution Engineer | Ingeniero de Preventa",
+            "en": "AI Solution Engineer | Pre-sales Engineer"
+          },
           "start": "Enero 2026",
           "end": "Junio 2026",
           "current": false,
           "location": "Zaragoza, España (Hibrido)",
-          "description": { "es": "Diseño de propuestas y arquitecturas de IA en preventa. - Propuesta de IA (RAG + Computer Vision) para el departamento de seguridad de una administración provincial, aprobada y actualmente en ejecución. - Diseño técnico de un partnership con una importante productora (indexación audiovisual con IA, generación de contenido y visión espacial). - Arquitecturas multi-agente, IA on-edge integrada en hardware y optimización de modelos (Intel OpenVINO, CompactifAI). - Soporte técnico en reuniones comerciales, licitaciones públicas (Elkartek, Horizon) y mentoría de onboarding.", "en": "Design of AI pre-sales proposals and architectures. - AI proposal (RAG + Computer Vision) for the security department of a provincial administration, approved and currently in execution. - Technical design of a partnership with a major media producer (AI-based audiovisual indexing, content generation and spatial vision). - Multi-agent architectures, on-edge AI embedded in hardware and model optimization (Intel OpenVINO, CompactifAI). - Technical support in sales meetings, public tenders (Elkartek, Horizon) and onboarding mentoring." },
-          "summary": { "es": "Diseño de propuestas y arquitecturas de IA en preventa: sistemas multi-agente, RAG, computer vision e IA on-edge para clientes y licitaciones públicas.", "en": "Design of AI pre-sales proposals and architectures: multi-agent systems, RAG, computer vision and on-edge AI for clients and public tenders." },
-          "stack": ["LLM", "RAG", "Agentes", "Computer Vision", "OpenVINO"]
+          "description": {
+            "es": "Diseño de propuestas y arquitecturas de IA en preventa. - Propuesta de IA (RAG + Computer Vision) para el departamento de seguridad de una administración provincial, aprobada y actualmente en ejecución. - Diseño técnico de un partnership con una importante productora (indexación audiovisual con IA, generación de contenido y visión espacial). - Arquitecturas multi-agente, IA on-edge integrada en hardware y optimización de modelos (Intel OpenVINO, CompactifAI). - Soporte técnico en reuniones comerciales, licitaciones públicas (Elkartek, Horizon) y mentoría de onboarding.",
+            "en": "Design of AI pre-sales proposals and architectures. - AI proposal (RAG + Computer Vision) for the security department of a provincial administration, approved and currently in execution. - Technical design of a partnership with a major media producer (AI-based audiovisual indexing, content generation and spatial vision). - Multi-agent architectures, on-edge AI embedded in hardware and model optimization (Intel OpenVINO, CompactifAI). - Technical support in sales meetings, public tenders (Elkartek, Horizon) and onboarding mentoring."
+          },
+          "summary": {
+            "es": "Diseño de propuestas y arquitecturas de IA en preventa: sistemas multi-agente, RAG, computer vision e IA on-edge para clientes y licitaciones públicas.",
+            "en": "Design of AI pre-sales proposals and architectures: multi-agent systems, RAG, computer vision and on-edge AI for clients and public tenders."
+          },
+          "stack": [
+            "LLM",
+            "RAG",
+            "Agentes",
+            "Computer Vision",
+            "OpenVINO"
+          ]
         }
       ]
     },
@@ -65,24 +124,57 @@
       "website": "https://etiqmedia.com",
       "roles": [
         {
-          "role": { "es": "Experto en tecnologías de computer vision", "en": "Expert in Computer Vision Technologies" },
+          "role": {
+            "es": "Experto en tecnologías de computer vision",
+            "en": "Expert in Computer Vision Technologies"
+          },
           "start": "Diciembre 2022",
           "end": "Enero 2026",
           "current": false,
           "location": "Zaragoza, España (Hibrido)",
-          "description": { "es": "Gestión del departamento de vídeo/imagen e innovación en visión por computador. - Optimización extrema: integración de TensorRT en servidores críticos y desarrollo de un servidor de inferencia VLM (Visual Language Model) en C++ basado en llama.cpp, 3x más rápido que las implementaciones en Python. - Liderazgo técnico en proyectos y PoCs: detección de errantes en residencias para una administración pública, análisis de cambios urbanos en ortofotografías, detección de atascos logísticos (Würth) y tracking multicámara en parkings con homografía para una planta de automoción. - Media e IA generativa: generación automática de contenido con reencuadre inteligente (verticalización con trayectorias suavizadas) para clientes del sector audiovisual, y minutado/análisis de audiencias TDT. - Estandarización con Label Studio y documentación técnica en Confluence.", "en": "Management of the video/image and computer vision innovation department. - Extreme optimization: TensorRT integration in critical servers and development of a VLM (Visual Language Model) inference server in C++ based on llama.cpp, 3x faster than Python implementations. - Technical leadership in projects and PoCs: wandering-resident detection in care homes for a public administration, urban change analysis in orthophotos, logistics congestion detection (Würth) and multi-camera parking tracking via homography for an automotive plant. - Media and generative AI: automatic content generation with intelligent reframing (verticalization with smoothed trajectories) for audiovisual-sector clients, plus TDT audience analysis. - Standardization with Label Studio and technical documentation in Confluence." },
-          "summary": { "es": "Gestión del departamento de visión por computador e innovación: optimización extrema en C++/TensorRT, liderazgo de PoCs y media con IA generativa.", "en": "Lead of the computer vision and innovation department: extreme C++/TensorRT optimization, PoC leadership and generative-AI media." },
-          "stack": ["C++", "TensorRT", "llama.cpp", "OpenCV", "Homography", "Whisper", "FFmpeg"]
+          "description": {
+            "es": "Gestión del departamento de vídeo/imagen e innovación en visión por computador. - Optimización extrema: integración de TensorRT en servidores críticos y desarrollo de un servidor de inferencia VLM (Visual Language Model) en C++ basado en llama.cpp, 3x más rápido que las implementaciones en Python. - Liderazgo técnico en proyectos y PoCs: detección de errantes en residencias para una administración pública, análisis de cambios urbanos en ortofotografías, detección de atascos logísticos (Würth) y tracking multicámara en parkings con homografía para una planta de automoción. - Media e IA generativa: generación automática de contenido con reencuadre inteligente (verticalización con trayectorias suavizadas) para clientes del sector audiovisual, y minutado/análisis de audiencias TDT. - Estandarización con Label Studio y documentación técnica en Confluence.",
+            "en": "Management of the video/image and computer vision innovation department. - Extreme optimization: TensorRT integration in critical servers and development of a VLM (Visual Language Model) inference server in C++ based on llama.cpp, 3x faster than Python implementations. - Technical leadership in projects and PoCs: wandering-resident detection in care homes for a public administration, urban change analysis in orthophotos, logistics congestion detection (Würth) and multi-camera parking tracking via homography for an automotive plant. - Media and generative AI: automatic content generation with intelligent reframing (verticalization with smoothed trajectories) for audiovisual-sector clients, plus TDT audience analysis. - Standardization with Label Studio and technical documentation in Confluence."
+          },
+          "summary": {
+            "es": "Gestión del departamento de visión por computador e innovación: optimización extrema en C++/TensorRT, liderazgo de PoCs y media con IA generativa.",
+            "en": "Lead of the computer vision and innovation department: extreme C++/TensorRT optimization, PoC leadership and generative-AI media."
+          },
+          "stack": [
+            "C++",
+            "TensorRT",
+            "llama.cpp",
+            "OpenCV",
+            "Homography",
+            "Whisper",
+            "FFmpeg"
+          ]
         },
         {
-          "role": { "es": "Desarrollador e investigador de computer vision y arquitectura backend", "en": "Computer Vision Developer and Backend Architecture Researcher" },
+          "role": {
+            "es": "Desarrollador e investigador de computer vision y arquitectura backend",
+            "en": "Computer Vision Developer and Backend Architecture Researcher"
+          },
           "start": "Febrero 2022",
           "end": "Diciembre 2022",
           "current": false,
           "location": "Zaragoza, España",
-          "description": { "es": "Diseño y desarrollo de los motores de procesamiento y la infraestructura backend de visión artificial. - Motores core en C++/OpenCV (VideoProcessor) y servidores de alto rendimiento (ONNX) para reconocimiento facial, detección de objetos, OCR y embeddings visuales. - Infraestructura: CI/CD con Jenkins, librería de comunicaciones por sockets en C++ y base del sistema de búsqueda semántica de imágenes. - Algoritmos de visión: lectura de códigos (QR/barras), detección de banners y procesamiento de colorimetría para la indexación de vídeo.", "en": "Design and development of the processing engines and backend infrastructure for computer vision. - Core engines in C++/OpenCV (VideoProcessor) and high-performance servers (ONNX) for facial recognition, object detection, OCR and visual embeddings. - Infrastructure: CI/CD with Jenkins, a C++ socket communications library and the foundation of the semantic image search system. - Vision algorithms: code reading (QR/barcode), banner detection and colorimetry processing for video indexing." },
-          "summary": { "es": "Desarrollo de los motores de procesamiento y la infraestructura backend de visión artificial en C++/OpenCV y ONNX.", "en": "Development of the computer-vision processing engines and backend infrastructure in C++/OpenCV and ONNX." },
-          "stack": ["C++", "OpenCV", "ONNX", "OCR", "Jenkins", "TensorRT"]
+          "description": {
+            "es": "Diseño y desarrollo de los motores de procesamiento y la infraestructura backend de visión artificial. - Motores core en C++/OpenCV (VideoProcessor) y servidores de alto rendimiento (ONNX) para reconocimiento facial, detección de objetos, OCR y embeddings visuales. - Infraestructura: CI/CD con Jenkins, librería de comunicaciones por sockets en C++ y base del sistema de búsqueda semántica de imágenes. - Algoritmos de visión: lectura de códigos (QR/barras), detección de banners y procesamiento de colorimetría para la indexación de vídeo.",
+            "en": "Design and development of the processing engines and backend infrastructure for computer vision. - Core engines in C++/OpenCV (VideoProcessor) and high-performance servers (ONNX) for facial recognition, object detection, OCR and visual embeddings. - Infrastructure: CI/CD with Jenkins, a C++ socket communications library and the foundation of the semantic image search system. - Vision algorithms: code reading (QR/barcode), banner detection and colorimetry processing for video indexing."
+          },
+          "summary": {
+            "es": "Desarrollo de los motores de procesamiento y la infraestructura backend de visión artificial en C++/OpenCV y ONNX.",
+            "en": "Development of the computer-vision processing engines and backend infrastructure in C++/OpenCV and ONNX."
+          },
+          "stack": [
+            "C++",
+            "OpenCV",
+            "ONNX",
+            "OCR",
+            "Jenkins",
+            "TensorRT"
+          ]
         }
       ]
     },
@@ -92,14 +184,29 @@
       "website": "https://unizar.es",
       "roles": [
         {
-          "role": { "es": "Investigador en deep learning", "en": "Deep Learning Researcher" },
+          "role": {
+            "es": "Investigador en deep learning",
+            "en": "Deep Learning Researcher"
+          },
           "start": "Febrero 2021",
           "end": "Junio 2021",
           "current": false,
           "location": "Zaragoza, España",
-          "description": { "es": "Grupo de investigación Graphics and Imaging Lab. - Procesado de vídeos de cocina con detección y clasificación de objetos mediante deep learning (Detectron2). - Implementación de un sistema de seguimiento (tracking) de objetos basado en SiamRPN++ combinando detección y seguimiento.", "en": "Graphics and Imaging Lab research group. - Processing of cooking videos with object detection and classification via deep learning (Detectron2). - Implementation of an object tracking system based on SiamRPN++ combining detection and tracking." },
-          "summary": { "es": "Investigación en deep learning en el Graphics and Imaging Lab: detección, clasificación y tracking de objetos en vídeo (Detectron2, SiamRPN++).", "en": "Deep learning research at the Graphics and Imaging Lab: object detection, classification and tracking in video (Detectron2, SiamRPN++)." },
-          "stack": ["Python", "PyTorch", "Detectron2", "SiamRPN++", "Deep Learning"]
+          "description": {
+            "es": "Grupo de investigación Graphics and Imaging Lab. - Procesado de vídeos de cocina con detección y clasificación de objetos mediante deep learning (Detectron2). - Implementación de un sistema de seguimiento (tracking) de objetos basado en SiamRPN++ combinando detección y seguimiento.",
+            "en": "Graphics and Imaging Lab research group. - Processing of cooking videos with object detection and classification via deep learning (Detectron2). - Implementation of an object tracking system based on SiamRPN++ combining detection and tracking."
+          },
+          "summary": {
+            "es": "Investigación en deep learning en el Graphics and Imaging Lab: detección, clasificación y tracking de objetos en vídeo (Detectron2, SiamRPN++).",
+            "en": "Deep learning research at the Graphics and Imaging Lab: object detection, classification and tracking in video (Detectron2, SiamRPN++)."
+          },
+          "stack": [
+            "Python",
+            "PyTorch",
+            "Detectron2",
+            "SiamRPN++",
+            "Deep Learning"
+          ]
         }
       ]
     }
@@ -107,22 +214,34 @@
   "education": [
     {
       "institution": "Universidad de Zaragoza",
-      "degree": { "es": "Máster en robótica, gráficos y visión por computador", "en": "Master's in Robotics, Graphics and Computer Vision" },
+      "degree": {
+        "es": "Máster en robótica, gráficos y visión por computador",
+        "en": "Master's in Robotics, Graphics and Computer Vision"
+      },
       "start": "Septiembre 2020",
       "end": "Febrero 2022",
       "location": "Zaragoza, España"
     },
     {
       "institution": "Universidad de Zaragoza",
-      "degree": { "es": "Grado Universitario en ingeniería informática", "en": "Bachelor's Degree in Computer Science Engineering" },
-      "specialization": { "es": "Computación, Ciencia computacional", "en": "Computing, Computer Science" },
+      "degree": {
+        "es": "Grado Universitario en ingeniería informática",
+        "en": "Bachelor's Degree in Computer Science Engineering"
+      },
+      "specialization": {
+        "es": "Computación, Ciencia computacional",
+        "en": "Computing, Computer Science"
+      },
       "start": "Septiembre 2016",
       "end": "Junio 2020",
       "location": "Zaragoza, España"
     },
     {
       "institution": "Conservatorio Profesional de Música de Zaragoza",
-      "degree": { "es": "Grado Profesional de Música", "en": "Professional Music Degree" },
+      "degree": {
+        "es": "Grado Profesional de Música",
+        "en": "Professional Music Degree"
+      },
       "start": "Septiembre 2006",
       "end": "Junio 2016",
       "location": "Zaragoza, España"
@@ -130,18 +249,30 @@
   ],
   "languages": [
     {
-      "language": { "es": "Inglés (B2)", "en": "English (B2)" },
+      "language": {
+        "es": "Inglés (B2)",
+        "en": "English (B2)"
+      },
       "level": 4,
-      "note": { "es": "Certificado FIRST Certificate por Cambridge", "en": "Cambridge FIRST Certificate" }
+      "note": {
+        "es": "Certificado FIRST Certificate por Cambridge",
+        "en": "Cambridge FIRST Certificate"
+      }
     },
     {
-      "language": { "es": "Español (Nativo)", "en": "Spanish (Native)" },
+      "language": {
+        "es": "Español (Nativo)",
+        "en": "Spanish (Native)"
+      },
       "level": 5
     }
   ],
   "certifications": [
     {
-      "name": { "es": "Google Cloud Professional Data Engineer", "en": "Google Cloud Professional Data Engineer" },
+      "name": {
+        "es": "Google Cloud Professional Data Engineer",
+        "en": "Google Cloud Professional Data Engineer"
+      },
       "issuer": "Google Cloud",
       "issuerMark": "G",
       "url": "https://www.credly.com/badges/ee02b199-138d-4fb0-8e84-9c100ac88d76/public_url"
@@ -149,32 +280,74 @@
   ],
   "skills": [
     {
-      "category": { "es": "Lenguajes", "en": "Languages" },
+      "category": {
+        "es": "Lenguajes",
+        "en": "Languages"
+      },
       "items": [
-        { "name": "C++", "level": 5 },
-        { "name": "Python", "level": 5 },
-        { "name": "C#", "level": 5 },
-        { "name": "Java", "level": 4 },
-        { "name": "C", "level": 4 },
-        { "name": "SQL", "level": 4 },
-        { "name": "TypeScript", "level": 4 }
+        {
+          "name": "C++",
+          "level": 5
+        },
+        {
+          "name": "Python",
+          "level": 5
+        },
+        {
+          "name": "C#",
+          "level": 5
+        },
+        {
+          "name": "Java",
+          "level": 4
+        },
+        {
+          "name": "C",
+          "level": 4
+        },
+        {
+          "name": "SQL",
+          "level": 4
+        },
+        {
+          "name": "TypeScript",
+          "level": 4
+        }
       ]
     },
     {
-      "category": { "es": "IA & Visión", "en": "AI & Vision" },
+      "category": {
+        "es": "IA & Visión",
+        "en": "AI & Vision"
+      },
       "items": [
         "Deep Learning",
         "Machine Learning",
         "LLM",
         "RAG",
-        { "es": "Agentes", "en": "Agents" },
-        { "es": "Visión por Computador", "en": "Computer Vision" },
-        { "es": "Redes Neuronales", "en": "Neural Networks" },
-        { "es": "Reconocimiento de Patrones", "en": "Pattern Recognition" }
+        {
+          "es": "Agentes",
+          "en": "Agents"
+        },
+        {
+          "es": "Visión por Computador",
+          "en": "Computer Vision"
+        },
+        {
+          "es": "Redes Neuronales",
+          "en": "Neural Networks"
+        },
+        {
+          "es": "Reconocimiento de Patrones",
+          "en": "Pattern Recognition"
+        }
       ]
     },
     {
-      "category": { "es": "Frameworks & Modelos", "en": "Frameworks & Models" },
+      "category": {
+        "es": "Frameworks & Modelos",
+        "en": "Frameworks & Models"
+      },
       "items": [
         "PyTorch",
         "TensorRT",
@@ -187,7 +360,10 @@
       ]
     },
     {
-      "category": { "es": "Herramientas & DevOps", "en": "Tools & DevOps" },
+      "category": {
+        "es": "Herramientas & DevOps",
+        "en": "Tools & DevOps"
+      },
       "items": [
         "Docker",
         "CMake",
@@ -200,46 +376,111 @@
       ]
     },
     {
-      "category": { "es": "Competencias", "en": "Soft Skills" },
+      "category": {
+        "es": "Competencias",
+        "en": "Soft Skills"
+      },
       "items": [
-        { "es": "Trabajador", "en": "Hardworking" },
-        { "es": "Motivador & Optimista", "en": "Motivator & Optimist" },
-        { "es": "Resolución de problemas", "en": "Problem Solving" },
-        { "es": "Liderazgo de equipos", "en": "Team Leadership" },
-        { "es": "Músico", "en": "Musician" },
+        {
+          "es": "Trabajador",
+          "en": "Hardworking"
+        },
+        {
+          "es": "Motivador & Optimista",
+          "en": "Motivator & Optimist"
+        },
+        {
+          "es": "Resolución de problemas",
+          "en": "Problem Solving"
+        },
+        {
+          "es": "Liderazgo de equipos",
+          "en": "Team Leadership"
+        },
+        {
+          "es": "Músico",
+          "en": "Musician"
+        },
         "ISTJ"
       ]
     }
   ],
   "howIThink": [
     {
-      "title": { "es": "Producción > Papers", "en": "Production > Papers" },
-      "body": { "es": "Un modelo con 98% de accuracy en benchmark que falla en condiciones reales no vale nada. Diseño sistemas pensando en el caso edge desde el primer día.", "en": "A model with 98% accuracy on benchmarks that fails in real conditions is worthless. I design systems thinking about edge cases from day one." }
+      "title": {
+        "es": "Producción > Papers",
+        "en": "Production > Papers"
+      },
+      "body": {
+        "es": "Un modelo con 98% de accuracy en benchmark que falla en condiciones reales no vale nada. Diseño sistemas pensando en el caso edge desde el primer día.",
+        "en": "A model with 98% accuracy on benchmarks that fails in real conditions is worthless. I design systems thinking about edge cases from day one."
+      }
     },
     {
-      "title": { "es": "El puente que falta", "en": "The Missing Bridge" },
-      "body": { "es": "La brecha entre investigación y entrega real es donde se pierden la mayoría de proyectos de IA. Sé moverse en los dos mundos y, sobre todo, sé construir el puente.", "en": "The gap between research and real delivery is where most AI projects fail. I can move in both worlds and, most importantly, I know how to build the bridge." }
+      "title": {
+        "es": "El puente que falta",
+        "en": "The Missing Bridge"
+      },
+      "body": {
+        "es": "La brecha entre investigación y entrega real es donde se pierden la mayoría de proyectos de IA. Sé moverse en los dos mundos y, sobre todo, sé construir el puente.",
+        "en": "The gap between research and real delivery is where most AI projects fail. I can move in both worlds and, most importantly, I know how to build the bridge."
+      }
     },
     {
-      "title": { "es": "IA cuando tiene sentido", "en": "AI When It Makes Sense" },
-      "body": { "es": "No todo necesita un transformer. Antes de escalar a un modelo grande, me pregunto si una solución clásica más simple resuelve el problema igual de bien con menos coste.", "en": "Not everything needs a transformer. Before scaling to a large model, I ask if a simpler, classical solution solves the problem just as well for less cost." }
+      "title": {
+        "es": "IA cuando tiene sentido",
+        "en": "AI When It Makes Sense"
+      },
+      "body": {
+        "es": "No todo necesita un transformer. Antes de escalar a un modelo grande, me pregunto si una solución clásica más simple resuelve el problema igual de bien con menos coste.",
+        "en": "Not everything needs a transformer. Before scaling to a large model, I ask if a simpler, classical solution solves the problem just as well for less cost."
+      }
     },
     {
-      "title": { "es": "Criterio técnico real", "en": "Real Technical Judgment" },
-      "body": { "es": "Entiendo qué pasa dentro de los modelos que uso. Eso me permite comprimir, adaptar y depurar donde otros se rinden.", "en": "I understand what happens inside the models I use. That allows me to compress, adapt and debug where others give up." }
+      "title": {
+        "es": "Criterio técnico real",
+        "en": "Real Technical Judgment"
+      },
+      "body": {
+        "es": "Entiendo qué pasa dentro de los modelos que uso. Eso me permite comprimir, adaptar y depurar donde otros se rinden.",
+        "en": "I understand what happens inside the models I use. That allows me to compress, adapt and debug where others give up."
+      }
     }
   ],
   "projects": [
     {
       "id": "logistics-wurth",
       "client": "Würth",
-      "tag": { "es": "Logística", "en": "Logistics" },
-      "start": { "es": "ene. 2023", "en": "Jan 2023" },
-      "end": { "es": "oct. 2023", "en": "Oct 2023" },
-      "description": { "es": "Sistema de monitorización logística en tiempo real para detectar atascos y medir capacidad de zonas de almacén usando visión artificial.", "en": "Real-time logistics monitoring system to detect congestion and measure warehouse zone capacity using computer vision." },
-      "stack": ["C++", "OpenCV", "SAM", "Background Subtraction"],
-      "demos": ["congestion-overlay", "capacity-slider"],
-      "demo": { "type": "warehouse", "badge": "Würth · logística" },
+      "tag": {
+        "es": "Logística",
+        "en": "Logistics"
+      },
+      "start": {
+        "es": "ene. 2023",
+        "en": "Jan 2023"
+      },
+      "end": {
+        "es": "oct. 2023",
+        "en": "Oct 2023"
+      },
+      "description": {
+        "es": "Sistema de monitorización logística en tiempo real para detectar atascos y medir capacidad de zonas de almacén usando visión artificial.",
+        "en": "Real-time logistics monitoring system to detect congestion and measure warehouse zone capacity using computer vision."
+      },
+      "stack": [
+        "C++",
+        "OpenCV",
+        "SAM",
+        "Background Subtraction"
+      ],
+      "demos": [
+        "congestion-overlay",
+        "capacity-slider"
+      ],
+      "demo": {
+        "type": "warehouse",
+        "badge": "Würth · logística"
+      },
       "video": "safNIpLHFg4",
       "category": "enterprise",
       "gridSpan": 8,
@@ -249,14 +490,32 @@
     },
     {
       "id": "tracking-stellantis",
-      "client": { "es": "Tracking multicámara", "en": "Multi-camera Tracking" },
-      "tag": { "es": "Automoción", "en": "Automotive" },
+      "client": {
+        "es": "Tracking multicámara",
+        "en": "Multi-camera Tracking"
+      },
+      "tag": {
+        "es": "Automoción",
+        "en": "Automotive"
+      },
       "start": "2024",
       "end": "2024",
-      "description": { "es": "Tracking multi-cámara de vehículos en planta de producción con proyección 2D mediante homografía para supervisión de líneas de montaje.", "en": "Multi-camera vehicle tracking in production plant with 2D projection via homography for assembly line supervision." },
-      "stack": ["Python", "OpenCV", "Homography", "Background Subtraction"],
-      "demos": ["multicam-homography"],
-      "demo": { "type": "multicam" },
+      "description": {
+        "es": "Tracking multi-cámara de vehículos en planta de producción con proyección 2D mediante homografía para supervisión de líneas de montaje.",
+        "en": "Multi-camera vehicle tracking in production plant with 2D projection via homography for assembly line supervision."
+      },
+      "stack": [
+        "Python",
+        "OpenCV",
+        "Homography",
+        "Background Subtraction"
+      ],
+      "demos": [
+        "multicam-homography"
+      ],
+      "demo": {
+        "type": "multicam"
+      },
       "category": "enterprise",
       "gridSpan": 4,
       "gridRowSpan": 2,
@@ -265,14 +524,49 @@
     },
     {
       "id": "aerial-gis-madrid",
-      "client": { "es": "Detección de cambios urbanos", "en": "Urban Change Detection" },
-      "tag": { "es": "Admn. pública", "en": "Public Admin." },
+      "client": {
+        "es": "Detección de cambios urbanos",
+        "en": "Urban Change Detection"
+      },
+      "tag": {
+        "es": "Admn. pública",
+        "en": "Public Admin."
+      },
       "start": "2024",
       "end": "2024",
-      "description": { "es": "Análisis semántico de imágenes aéreas para detección de cambios urbanos. Resistente a variaciones de iluminación y sombras mediante embeddings visuales.", "en": "Semantic analysis of aerial imagery for urban change detection. Robust to lighting and shadow variations through visual embeddings." },
-      "stack": ["SAM", "Cosine Similarity", "PyTorch"],
-      "demos": ["heatmap-slider"],
-      "demo": { "type": "compare", "badge": "Plaza de España", "before": { "src": "/demos/gis-madrid/plaza-espana-2019.jpg", "label": "2019", "alt": "Ortofoto verdadera de Plaza de España en 2019 (Ayuntamiento de Madrid, 10 cm)" }, "after": { "src": "/demos/gis-madrid/plaza-espana-2023-heatmap.jpg", "label": "2023 · cambios", "alt": "Ortofoto verdadera de Plaza de España en 2023 con heatmap de cambios urbanos detectados" }, "afterClean": { "src": "/demos/gis-madrid/plaza-espana-2023.jpg", "label": "2023", "alt": "Ortofoto verdadera de Plaza de España en 2023 (Ayuntamiento de Madrid, 10 cm)" }, "toggleLabel": "Hide Heatmap", "initial": 50 },
+      "description": {
+        "es": "Análisis semántico de imágenes aéreas para detección de cambios urbanos. Resistente a variaciones de iluminación y sombras mediante embeddings visuales.",
+        "en": "Semantic analysis of aerial imagery for urban change detection. Robust to lighting and shadow variations through visual embeddings."
+      },
+      "stack": [
+        "SAM",
+        "Cosine Similarity",
+        "PyTorch"
+      ],
+      "demos": [
+        "heatmap-slider"
+      ],
+      "demo": {
+        "type": "compare",
+        "badge": "Plaza de España",
+        "before": {
+          "src": "/demos/gis-madrid/plaza-espana-2019.jpg",
+          "label": "2019",
+          "alt": "Ortofoto verdadera de Plaza de España en 2019 (Ayuntamiento de Madrid, 10 cm)"
+        },
+        "after": {
+          "src": "/demos/gis-madrid/plaza-espana-2023-heatmap.jpg",
+          "label": "2023 · cambios",
+          "alt": "Ortofoto verdadera de Plaza de España en 2023 con heatmap de cambios urbanos detectados"
+        },
+        "afterClean": {
+          "src": "/demos/gis-madrid/plaza-espana-2023.jpg",
+          "label": "2023",
+          "alt": "Ortofoto verdadera de Plaza de España en 2023 (Ayuntamiento de Madrid, 10 cm)"
+        },
+        "toggleLabel": "Hide Heatmap",
+        "initial": 50
+      },
       "category": "enterprise",
       "gridSpan": 8,
       "gridRowSpan": 1,
@@ -281,13 +575,34 @@
     },
     {
       "id": "biometric-id",
-      "client": { "es": "Identificación biométrica", "en": "Biometric Identification" },
-      "tag": { "es": "Administración pública", "en": "Public Administration" },
-      "start": { "es": "ene. 2023", "en": "Jan 2023" },
-      "end": { "es": "oct. 2023", "en": "Oct 2023" },
-      "description": { "es": "Sistema de identificación biométrica facial para acceso seguro en instalaciones públicas. Pipeline de extracción de feature vectors y matching con KNN.", "en": "Facial biometric identification system for secure access to public facilities. Feature vector extraction and KNN matching pipeline." },
-      "stack": ["Face Recognition", "KNN", "Python"],
-      "demos": ["log-console"],
+      "client": {
+        "es": "Identificación biométrica",
+        "en": "Biometric Identification"
+      },
+      "tag": {
+        "es": "Administración pública",
+        "en": "Public Administration"
+      },
+      "start": {
+        "es": "ene. 2023",
+        "en": "Jan 2023"
+      },
+      "end": {
+        "es": "oct. 2023",
+        "en": "Oct 2023"
+      },
+      "description": {
+        "es": "Sistema de identificación biométrica facial para acceso seguro en instalaciones públicas. Pipeline de extracción de feature vectors y matching con KNN.",
+        "en": "Facial biometric identification system for secure access to public facilities. Feature vector extraction and KNN matching pipeline."
+      },
+      "stack": [
+        "Face Recognition",
+        "KNN",
+        "Python"
+      ],
+      "demos": [
+        "log-console"
+      ],
       "category": "enterprise",
       "gridSpan": 4,
       "gridRowSpan": 1,
@@ -296,14 +611,48 @@
     },
     {
       "id": "smartcrop-autoflip",
-      "client": { "es": "Reencuadre automático", "en": "Automatic Reframing" },
-      "tag": { "es": "Audiovisual", "en": "Media & Broadcast" },
-      "start": { "es": "sept. 2025", "en": "Sep 2025" },
-      "end": { "es": "ene. 2026", "en": "Jan 2026" },
-      "description": { "es": "Sistema AutoFlip para reencuadre automático de contenido audiovisual de 16:9 a 9:16. Combina transcripción ASR, análisis de saliency y tracking de sujetos.", "en": "AutoFlip system for automatic audio-visual content reframing from 16:9 to 9:16. Combines ASR transcription, saliency analysis and subject tracking." },
-      "stack": ["Whisper", "NLP", "Tracking", "Saliency Detection", "FFmpeg"],
-      "demos": ["saliency-slider"],
-      "demo": { "type": "video", "badge": "autoflip", "src": "/demos/smartcrop-autoflip/autoflip-demo.mp4", "poster": { "src": "/demos/smartcrop-autoflip/autoflip-poster.jpg", "label": "Reencuadre automático" }, "autoPlay": true, "fit": "cover", "fitPosition": "right" },
+      "client": {
+        "es": "Reencuadre automático",
+        "en": "Automatic Reframing"
+      },
+      "tag": {
+        "es": "Audiovisual",
+        "en": "Media & Broadcast"
+      },
+      "start": {
+        "es": "sept. 2025",
+        "en": "Sep 2025"
+      },
+      "end": {
+        "es": "ene. 2026",
+        "en": "Jan 2026"
+      },
+      "description": {
+        "es": "Sistema AutoFlip para reencuadre automático de contenido audiovisual de 16:9 a 9:16. Combina transcripción ASR, análisis de saliency y tracking de sujetos.",
+        "en": "AutoFlip system for automatic audio-visual content reframing from 16:9 to 9:16. Combines ASR transcription, saliency analysis and subject tracking."
+      },
+      "stack": [
+        "Whisper",
+        "NLP",
+        "Tracking",
+        "Saliency Detection",
+        "FFmpeg"
+      ],
+      "demos": [
+        "saliency-slider"
+      ],
+      "demo": {
+        "type": "video",
+        "badge": "autoflip",
+        "src": "/demos/smartcrop-autoflip/autoflip-demo.mp4",
+        "poster": {
+          "src": "/demos/smartcrop-autoflip/autoflip-poster.jpg",
+          "label": "Reencuadre automático"
+        },
+        "autoPlay": true,
+        "fit": "cover",
+        "fitPosition": "right"
+      },
       "category": "enterprise",
       "gridSpan": 8,
       "gridRowSpan": 1,
@@ -313,13 +662,36 @@
     {
       "id": "personal-selfhosted",
       "client": "Self-hosted Lab",
-      "tag": { "es": "Self-hosted", "en": "Self-hosted" },
+      "tag": {
+        "es": "Self-hosted",
+        "en": "Self-hosted"
+      },
       "start": "2025",
-      "end": { "es": "Presente", "en": "Present" },
-      "description": { "es": "Infraestructura personal para experimentar con servicios en producción real: Proxmox, contenedores, VPN y plataformas multimedia con acceso remoto seguro.", "en": "Personal infrastructure to experiment with services in real production: Proxmox, containers, VPN and multimedia platforms with secure remote access." },
-      "stack": ["Proxmox", "Docker", "WireGuard", "Nginx", "Ollama", "Jellyfin", "Immich"],
-      "demos": ["topology-snapshot", "service-dashboard"],
-      "demo": { "type": "network", "badge": "homelab" },
+      "end": {
+        "es": "Presente",
+        "en": "Present"
+      },
+      "description": {
+        "es": "Infraestructura personal para experimentar con servicios en producción real: Proxmox, contenedores, VPN y plataformas multimedia con acceso remoto seguro.",
+        "en": "Personal infrastructure to experiment with services in real production: Proxmox, containers, VPN and multimedia platforms with secure remote access."
+      },
+      "stack": [
+        "Proxmox",
+        "Docker",
+        "WireGuard",
+        "Nginx",
+        "Ollama",
+        "Jellyfin",
+        "Immich"
+      ],
+      "demos": [
+        "topology-snapshot",
+        "service-dashboard"
+      ],
+      "demo": {
+        "type": "network",
+        "badge": "homelab"
+      },
       "category": "personal",
       "gridSpan": 8,
       "gridRowSpan": 1,
@@ -328,12 +700,27 @@
     },
     {
       "id": "portfolio",
-      "client": { "es": "Este portfolio", "en": "This Portfolio" },
-      "tag": { "es": "Web", "en": "Web" },
+      "client": {
+        "es": "Este portfolio",
+        "en": "This Portfolio"
+      },
+      "tag": {
+        "es": "Web",
+        "en": "Web"
+      },
       "start": "2026",
       "end": "2026",
-      "description": { "es": "Esta misma web: Next.js (App Router) con grid bento y demos interactivas de cada proyecto, soporte bilingüe y un 'CV vivo' con exportación a PDF y un chat que responde sobre mi trayectoria. Con tests de regresión visual y despliegue continuo en Vercel.", "en": "This very site: Next.js (App Router) with a bento grid and interactive demos for each project, bilingual support and a 'living CV' with PDF export and a chat that answers questions about my career. With visual regression tests and continuous deployment on Vercel." },
-      "stack": ["Next.js", "React", "TypeScript", "Framer Motion", "Vercel"],
+      "description": {
+        "es": "Esta misma web: Next.js (App Router) con grid bento y demos interactivas de cada proyecto, soporte bilingüe y un 'CV vivo' con exportación a PDF y un chat que responde sobre mi trayectoria. Con tests de regresión visual y despliegue continuo en Vercel.",
+        "en": "This very site: Next.js (App Router) with a bento grid and interactive demos for each project, bilingual support and a 'living CV' with PDF export and a chat that answers questions about my career. With visual regression tests and continuous deployment on Vercel."
+      },
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Framer Motion",
+        "Vercel"
+      ],
       "demos": [],
       "category": "personal",
       "gridSpan": 4,
@@ -341,11 +728,23 @@
     },
     {
       "id": "wip-personal",
-      "client": { "es": "Próximamente", "en": "Coming soon" },
-      "tag": { "es": "En progreso", "en": "In progress" },
+      "client": {
+        "es": "Próximamente",
+        "en": "Coming soon"
+      },
+      "tag": {
+        "es": "En progreso",
+        "en": "In progress"
+      },
       "start": "2026",
-      "end": { "es": "Presente", "en": "Present" },
-      "description": { "es": "Nuevo proyecto personal en construcción. Vuelve pronto para verlo.", "en": "New personal project in the works. Check back soon." },
+      "end": {
+        "es": "Presente",
+        "en": "Present"
+      },
+      "description": {
+        "es": "Nuevo proyecto personal en construcción. Vuelve pronto para verlo.",
+        "en": "New personal project in the works. Check back soon."
+      },
       "stack": [],
       "demos": [],
       "status": "wip",
@@ -355,13 +754,28 @@
     },
     {
       "id": "garmin-mood",
-      "client": { "es": "Mood Tracker · Garmin", "en": "Mood Tracker · Garmin" },
-      "tag": { "es": "Wearables", "en": "Wearables" },
+      "client": {
+        "es": "Mood Tracker · Garmin",
+        "en": "Mood Tracker · Garmin"
+      },
+      "tag": {
+        "es": "Wearables",
+        "en": "Wearables"
+      },
       "start": "2026",
       "end": "2026",
-      "description": { "es": "App nativa en Monkey C (SDK de Garmin) para registrar el estado de ánimo desde el reloj: múltiples temas, histórico de 7 días y por meses, y recordatorios configurables. Lo mejor: los datos se visualizan y exportan desde una web desplegada en un Worker de Cloudflare, ligada al dispositivo mediante un código único. En hoja de ruta: sincronización por correo y funciones premium (de momento, todo gratis).", "en": "Native Monkey C (Garmin SDK) app to log your mood right from the watch: multiple themes, 7-day and monthly history, and configurable reminders. The best part: data is visualized and exported from a web app deployed on a Cloudflare Worker, linked to the device via a unique code. On the roadmap: email sync and premium features (all free for now)." },
-      "stack": ["Monkey C", "Garmin SDK", "Cloudflare Workers"],
-      "demos": ["slideshow"],
+      "description": {
+        "es": "App nativa en Monkey C (SDK de Garmin) para registrar el estado de ánimo desde el reloj: múltiples temas, histórico de 7 días y por meses, y recordatorios configurables. Lo mejor: los datos se visualizan y exportan desde una web desplegada en un Worker de Cloudflare, ligada al dispositivo mediante un código único. En hoja de ruta: sincronización por correo y funciones premium (de momento, todo gratis).",
+        "en": "Native Monkey C (Garmin SDK) app to log your mood right from the watch: multiple themes, 7-day and monthly history, and configurable reminders. The best part: data is visualized and exported from a web app deployed on a Cloudflare Worker, linked to the device via a unique code. On the roadmap: email sync and premium features (all free for now)."
+      },
+      "stack": [
+        "Monkey C",
+        "Garmin SDK",
+        "Cloudflare Workers"
+      ],
+      "demos": [
+        "slideshow"
+      ],
       "demo": {
         "type": "slideshow",
         "badge": "Screenshots",
@@ -369,36 +783,126 @@
         "placeholderIcon": "mood",
         "interval": 2800,
         "images": [
-          { "src": "/demos/garmin-mood/menu.png", "label": "Menú principal", "alt": "Menú principal de la app en el reloj Garmin: racha, estado 'Great' y accesos a Historial, Registrar y Ajustes" },
-          { "src": "/demos/garmin-mood/selector_good.png", "label": "Registrar ánimo", "alt": "Selector de estado de ánimo positivo (cara verde)" },
-          { "src": "/demos/garmin-mood/selector_bad.png", "label": "Registrar ánimo", "alt": "Selector de estado de ánimo negativo (cara naranja)" },
-          { "src": "/demos/garmin-mood/hist7.png", "label": "Histórico · 7 días", "alt": "Gráfico de barras del estado de ánimo de los últimos 7 días" },
-          { "src": "/demos/garmin-mood/month.png", "label": "Vista mensual", "alt": "Vista mensual del estado de ánimo (julio 2026)" },
-          { "src": "/demos/garmin-mood/glance.png", "label": "Glance", "alt": "Glance/widget de Mood en la esfera del reloj con la escala de color" },
-          { "src": "/demos/garmin-mood/settings.png", "label": "Código y sync", "alt": "Ajustes con el código único del dispositivo y la sincronización con la web" }
+          {
+            "src": "/demos/garmin-mood/menu.png",
+            "label": "Menú principal",
+            "alt": "Menú principal de la app en el reloj Garmin: racha, estado 'Great' y accesos a Historial, Registrar y Ajustes"
+          },
+          {
+            "src": "/demos/garmin-mood/selector_good.png",
+            "label": "Registrar ánimo",
+            "alt": "Selector de estado de ánimo positivo (cara verde)"
+          },
+          {
+            "src": "/demos/garmin-mood/selector_bad.png",
+            "label": "Registrar ánimo",
+            "alt": "Selector de estado de ánimo negativo (cara naranja)"
+          },
+          {
+            "src": "/demos/garmin-mood/hist7.png",
+            "label": "Histórico · 7 días",
+            "alt": "Gráfico de barras del estado de ánimo de los últimos 7 días"
+          },
+          {
+            "src": "/demos/garmin-mood/month.png",
+            "label": "Vista mensual",
+            "alt": "Vista mensual del estado de ánimo (julio 2026)"
+          },
+          {
+            "src": "/demos/garmin-mood/glance.png",
+            "label": "Glance",
+            "alt": "Glance/widget de Mood en la esfera del reloj con la escala de color"
+          },
+          {
+            "src": "/demos/garmin-mood/settings.png",
+            "label": "Código y sync",
+            "alt": "Ajustes con el código único del dispositivo y la sincronización con la web"
+          }
         ]
       },
-      "store": { "url": null },
+      "store": {
+        "url": "https://apps.garmin.com/es-ES/apps/27a173c2-a45d-42f3-b501-4bc559cceef5"
+      },
       "category": "personal",
       "gridSpan": 8,
       "gridRowSpan": 1,
       "demoPercentage": 40,
       "layout": "horizontal-right"
+    },
+    {
+      "id": "turing-rag-medical",
+      "client": {
+        "es": "Medical Device Documentation Agent",
+        "en": "Medical Device Documentation Agent"
+      },
+      "tag": {
+        "es": "Dispositivos médicos",
+        "en": "Medical Devices"
+      },
+      "start": {
+        "es": "sept. 2026",
+        "en": "Sep 2026"
+      },
+      "end": {
+        "es": "dic. 2026",
+        "en": "Dec 2026"
+      },
+      "description": {
+        "es": "Participación principal en un proyecto de RAG documental agente para el sector de dispositivos médicos: corpus técnico en SharePoint con Azure AI Search, orquestado con MAF (Microsoft Agent Framework) e integrado en Copilot Studio mediante Power Automate y Microsoft Foundry. Evaluación del agente en Foundry con golden dataset y revisión humana, observabilidad con Azure Monitor y dashboards técnico en Azure y operativo en Power BI. Lideré la entrega cuando parte del equipo cayó.",
+        "en": "Main participant in an agentic document RAG project for the medical-devices sector: technical corpus on SharePoint with Azure AI Search, orchestrated with MAF (Microsoft Agent Framework) and integrated into Copilot Studio via Power Automate and Microsoft Foundry. Agent evaluation in Foundry with a golden dataset and human review, observability with Azure Monitor, and a technical dashboard in Azure and an operational dashboard in Power BI. Led delivery when part of the team dropped."
+      },
+      "stack": [
+        "RAG",
+        "Agentes",
+        "MAF",
+        "Azure AI Search",
+        "Copilot Studio",
+        "Power Automate",
+        "Microsoft Foundry",
+        "Azure Monitor",
+        "Power BI",
+        "SharePoint"
+      ],
+      "demos": [],
+      "category": "enterprise",
+      "gridSpan": 12,
+      "gridRowSpan": 1,
+      "demoPercentage": 33,
+      "layout": "horizontal-right",
+      "demo": {
+        "type": "iframe",
+        "src": "/demos/medical-rag/teams-chat.html",
+        "title": "Medical Device Documentation Agent — demo de conversación"
+      }
     }
   ],
   "homelab": {
-    "description": { "es": "Infraestructura personal self-hosted para experimentar con tecnologías en producción real. Todo orquestado desde un servidor Proxmox en casa.", "en": "Personal self-hosted infrastructure to experiment with technologies in real production. Everything orchestrated from a Proxmox server at home." },
+    "description": {
+      "es": "Infraestructura personal self-hosted para experimentar con tecnologías en producción real. Todo orquestado desde un servidor Proxmox en casa.",
+      "en": "Personal self-hosted infrastructure to experiment with technologies in real production. Everything orchestrated from a Proxmox server at home."
+    },
     "nodes": [
       {
         "name": "Proxmox",
         "children": [
           {
             "name": "Docker",
-            "services": ["WireGuard", "Pi-hole", "Nginx Proxy Manager", "DDNS"]
+            "services": [
+              "WireGuard",
+              "Pi-hole",
+              "Nginx Proxy Manager",
+              "DDNS"
+            ]
           },
-          { "name": "Ollama" },
-          { "name": "Immich" },
-          { "name": "Jellyfin" }
+          {
+            "name": "Ollama"
+          },
+          {
+            "name": "Immich"
+          },
+          {
+            "name": "Jellyfin"
+          }
         ]
       }
     ]

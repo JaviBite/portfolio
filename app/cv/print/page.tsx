@@ -263,10 +263,10 @@ export default function CVPrintPage() {
             overflow (page 2) is full-width experience with no empty right column. */}
         <div ref={gridRef} style={{ display: "flow-root", marginBottom: 20 }}>
           {/* SIDEBAR (floated right) - Education, Languages, Skills, Achievements */}
-          <div style={{ float: "right", width: "58mm", marginLeft: "6mm", display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ float: "right", width: "58mm", marginLeft: "6mm", display: "flex", flexDirection: "column", gap: 12 }}>
             {/* Education */}
             <section>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                 <Icon name="school" size={18} style={{ color: "var(--accent-cyan)" }} />
                 <h3 style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)", margin: 0 }}>
                   {headers.education}
@@ -293,7 +293,7 @@ export default function CVPrintPage() {
             >
               {/* Languages */}
               <section>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                   <Icon name="translate" size={18} style={{ color: "var(--accent-cyan)" }} />
                   <h3 style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)", margin: 0 }}>
                     {headers.languages}
@@ -320,7 +320,7 @@ export default function CVPrintPage() {
 
               {certifications.length > 0 && (
                 <section>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                     <Icon name="workspace_premium" size={18} style={{ color: "var(--accent-cyan)" }} />
                     <h3 style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)", margin: 0 }}>
                       {headers.certifications}
@@ -343,7 +343,7 @@ export default function CVPrintPage() {
 
             {/* Skills */}
             <section>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                 <Icon name="build" size={18} style={{ color: "var(--accent-cyan)" }} />
                 <h3 style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)", margin: 0 }}>
                   {headers.skills}
@@ -372,23 +372,6 @@ export default function CVPrintPage() {
               </div>
             </section>
 
-            {/* Achievements */}
-            <section>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                <Icon name="star" size={18} style={{ color: "var(--accent-cyan)" }} />
-                <h3 style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)", margin: 0 }}>
-                  {headers.achievements}
-                </h3>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                {profile.achievements.map((achievement, idx) => (
-                  <div key={idx} style={{ display: "flex", gap: 6, alignItems: "flex-start" }}>
-                    <Icon name="check_circle" size={14} style={{ color: "var(--accent-cyan)", flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ fontSize: 8, color: "var(--text-secondary)", lineHeight: 1.3 }}>{achievement}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
           </div>
 
           {/* EXPERIENCE - flows around the floated sidebar, full-width past it */}
