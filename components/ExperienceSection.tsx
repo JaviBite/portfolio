@@ -1,8 +1,13 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
-import { Icon } from "@/components/Icon";
+import { ReactNode, useState } from "react";
 import { useLocale } from "@/i18n/LocaleContext";
+import { useData } from "@/lib/useData";
+
+export const projectLinks: Record<string, string[]> = {
+  "Turing Challenge": ["turing-rag-medical"],
+  ETIQMEDIA: ["logistics-wurth", "biometric-id"],
+};
 
 // How much of a role's description is shown. The user cycles through these on the
 // web CV by clicking the toggle: cut (truncated) → full → summary → empty → cut…
@@ -34,7 +39,7 @@ function writeRoleState(key: string, state: RoleState, isDefault: boolean) {
   try {
     const map = readRoleStates();
     // Default state == "untouched": drop the entry so the print page treats the
-    // role exactly like one the user never cycled (normal auto-fit budget).
+    // role exactly like one the user never cycled (default view).
     if (isDefault) delete map[key];
     else map[key] = state;
     window.localStorage.setItem(ROLE_STATES_KEY, JSON.stringify(map));
@@ -62,22 +67,21 @@ function MaybeLink({
   href,
   company,
   children,
-  style,
 }: {
   href?: string;
   company: string;
   children: ReactNode;
-  style?: React.CSSProperties;
 }) {
+  const { locale } = useLocale();
   if (!href) return <>{children}</>;
+  const label = (locale === "en" ? "Visit " : "Visitar ") + company;
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      title={`Visitar ${company}`}
-      aria-label={`Visitar ${company}`}
-      style={{ textDecoration: "none", color: "inherit", cursor: "pointer", ...style }}
+      title={label}
+      aria-label={label}
     >
       {children}
     </a>
@@ -96,16 +100,17 @@ interface ExperienceSectionProps {
       current?: boolean;
       description: { es: string; en: string } | string;
       summary?: { es: string; en: string } | string;
+      highlights?: string[];
       stack: string[];
       location?: string;
+      workMode?: string;
     }>;
   }>;
-  isPrint?: boolean;
-  printBudget?: number;
+  variant?: "compact" | "full" | "custom";
   // Print only: the per-role display state (see RoleState) chosen on the web CV,
-  // keyed by roleStorageKey. Absent roles fall back to the normal auto-fit budget.
+  // keyed by roleStorageKey. Absent roles fall back to the default view.
   roleStates?: Record<string, RoleState>;
-  messages?: any;
+  messages?: { cv?: Record<string, string> };
 }
 
 interface CycleLabels {
@@ -210,297 +215,142 @@ function parseDescription(text: string): { lead: string; bullets: string[] } {
   return { lead, bullets: bullets.filter(Boolean) };
 }
 
-function CycleToggle({
-  label,
-  onClick,
-  fontSize,
-}: {
-  label: string;
-  onClick: () => void;
-  fontSize: number;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="no-print"
-      style={{
-        background: "none",
-        border: "none",
-        padding: 0,
-        color: "var(--accent-cyan)",
-        cursor: "pointer",
-        fontSize,
-        fontWeight: 600,
-        fontFamily: "inherit",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {label}
-    </button>
-  );
+export function cvDate(value: string, locale: string) {
+  const date = parseMonthYear(value);
+  if (!date) return value;
+  const month = new Intl.DateTimeFormat(locale, { month: "short" })
+    .format(new Date(date.year, date.month, 1));
+  return month + " " + date.year;
 }
 
-function RoleDescription({
-  text,
-  summary,
-  fontSize,
-  isPrint,
-  printBudget,
-  printState,
-  roleKey,
-  labels,
-}: {
+function RoleDescription({ text, summary, highlights = [], roleKey, labels, printState, variant, hydrated }: {
   text: string;
   summary: string;
-  fontSize: number;
-  isPrint?: boolean;
-  printBudget?: number;
-  // Print only: the state chosen on the web for this role (undefined → default).
-  printState?: RoleState;
-  roleKey?: string;
+  highlights?: string[];
+  roleKey: string;
   labels: CycleLabels;
+  hydrated: boolean;
+  printState?: RoleState;
+  variant?: ExperienceSectionProps["variant"];
 }) {
   const { lead, bullets } = parseDescription(text);
-  const hasBullets = bullets.length > 0;
-  const total = hasBullets ? [lead, ...bullets].join(" ").length : text.length;
-  const needsTruncate = total > CHAR_LIMIT;
-  const hasSummary = summary.trim().length > 0;
-  const cycle = buildCycle(needsTruncate, hasSummary);
-  const defaultState = cycle[0];
+  const cycle = buildCycle(text.length > CHAR_LIMIT, !!summary);
+  const [chosen, setChosen] = useState<RoleState | undefined>(() =>
+    !variant && hydrated ? readRoleStates()[roleKey] : undefined
+  );
 
-  // Web state. Hooks must run unconditionally (print branches below in render only).
-  const [state, setState] = useState<RoleState>(defaultState);
-
-  // Web: restore the persisted state on mount (after hydration to avoid a mismatch),
-  // and persist every change so the print/PDF page can mirror it.
-  useEffect(() => {
-    if (isPrint || !roleKey) return;
-    const stored = readRoleStates()[roleKey];
-    if (stored && cycle.includes(stored)) setState(stored);
-    // cycle is derived from stable props; roleKey identifies the role uniquely.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPrint, roleKey]);
-
-  // Nothing authored yet (e.g. a brand-new role with no description or summary):
-  // render no block at all rather than an empty paragraph with a lone toggle.
-  if (text.trim().length === 0 && !hasSummary) return null;
-
-  // Renders the lead + bullet list (or plain prose), trimmed to `budget` characters.
-  // Used by both the web "cut" state (CHAR_LIMIT) and every print state (page budget).
-  const renderBudgeted = (budget: number) => {
-    if (!hasBullets) {
-      const shown =
-        budget < text.length ? text.slice(0, budget).replace(/\s+\S*$/, "").trimEnd() + "…" : text;
-      return shown;
-    }
-    const shownBullets: string[] = [];
-    let used = lead.length;
-    for (const b of bullets) {
-      if (shownBullets.length >= 1 && used + b.length > budget) break;
-      shownBullets.push(b);
-      used += b.length;
-    }
-    return shownBullets;
-  };
-
-  // --- PRINT: no toggle; render exactly the state the user left the role in. ---
-  if (isPrint) {
-    const printResolved: RoleState = printState ?? defaultState;
-    if (printResolved === "empty") return null;
-    if (printResolved === "summary" && hasSummary) {
-      return <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.25, margin: 0 }}>{summary}</p>;
-    }
-    // "full" ignores the budget; "cut"/default uses the page auto-fit budget.
-    const budget = printResolved === "full" ? Infinity : printBudget ?? Infinity;
-    if (!hasBullets) {
-      return <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.25, margin: 0 }}>{renderBudgeted(budget) as string}</p>;
-    }
-    const shownBullets = renderBudgeted(budget) as string[];
-    return (
-      <div style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.25 }}>
-        {lead && <p style={{ margin: 0 }}>{lead}</p>}
-        <ul style={{ margin: lead ? "3px 0 0" : 0, paddingLeft: 14, listStyleType: "disc" }}>
-          {shownBullets.map((b, i) => (
-            <li key={i} style={{ color: "var(--accent-cyan)", marginBottom: 2 }}>
-              <span style={{ color: "var(--text-secondary)" }}>{b}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
+  if (!text && !summary) return null;
+  // Match literal terms (including C++), preferring the longest at each position.
+  const terms = highlights.filter(term => term.trim())
+    .sort((a, b) => b.length - a.length)
+    .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = terms.length ? new RegExp("(" + terms.join("|") + ")", "g") : null;
+  function emphasize(value: string) {
+    if (!pattern) return value;
+    return value.split(pattern).map((part, i) => i % 2
+      ? <strong key={i} className={/^\d+x\s/.test(part) ? "speedup" : undefined}>{part}</strong>
+      : part);
   }
 
-  // --- WEB: cycle through the states; the toggle always names the next one. ---
-  const idx = Math.max(0, cycle.indexOf(state));
-  const next = cycle[(idx + 1) % cycle.length];
-  const cycleNext = () => {
-    setState(next);
-    if (roleKey) writeRoleState(roleKey, next, next === defaultState);
-  };
-  const button = <CycleToggle label={transitionLabel(state, next, labels)} onClick={cycleNext} fontSize={fontSize} />;
-
-  if (state === "empty") {
-    return <div style={{ fontSize, lineHeight: 1.55 }}>{button}</div>;
-  }
-
-  if (state === "summary") {
-    return (
-      <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.55, margin: 0 }}>
-        {summary}{" "}
-        {button}
-      </p>
-    );
-  }
-
-  // "cut" or "full" — full content when expanded, truncated to CHAR_LIMIT when cut.
-  const expanded = state === "full";
-
-  if (!hasBullets) {
-    const shown = expanded ? `${text} ` : `${renderBudgeted(CHAR_LIMIT) as string} `;
-    return (
-      <p style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.55, margin: 0 }}>
-        {shown}
-        {button}
-      </p>
-    );
-  }
-
-  const shownBullets = expanded ? bullets : (renderBudgeted(CHAR_LIMIT) as string[]);
+  const preferred = variant === "custom" ? printState : chosen;
+  const state = variant === "full" ? "full"
+    : variant === "compact" ? (summary ? "summary" : "cut")
+    : preferred && cycle.includes(preferred) ? preferred : cycle[0];
+  const next = cycle[(cycle.indexOf(state) + 1) % cycle.length];
+  const visible = state === "cut" ? bullets.slice(0, 1) : bullets;
+  const intro = state === "cut" && !bullets.length && lead.length > CHAR_LIMIT
+    ? lead.slice(0, CHAR_LIMIT).replace(/\s+\S*$/, "") + "…" : lead;
   return (
-    <div style={{ fontSize, color: "var(--text-secondary)", lineHeight: 1.55 }}>
-      {lead && <p style={{ margin: 0 }}>{lead}</p>}
-      <ul style={{ margin: lead ? "4px 0 0" : 0, paddingLeft: 18, listStyleType: "disc" }}>
-        {shownBullets.map((b, i) => (
-          <li key={i} style={{ color: "var(--accent-cyan)", marginBottom: 3 }}>
-            <span style={{ color: "var(--text-secondary)" }}>{b}</span>
-          </li>
-        ))}
-      </ul>
-      {button}
+    <div className="role-text">
+      {state === "summary" && <p>{emphasize(summary)}</p>}
+      {(state === "cut" || state === "full") && <>
+        {intro && <p>{emphasize(intro)}</p>}
+        {visible.length > 0 && <ul>{visible.map((point, i) => <li key={i}>{emphasize(point)}</li>)}</ul>}
+      </>}
+      {!variant && <button className="no-print" type="button" onClick={() => {
+        setChosen(next);
+        writeRoleState(roleKey, next, next === cycle[0]);
+      }}>{transitionLabel(state, next, labels)}</button>}
     </div>
   );
 }
 
-export function ExperienceSection({ experience, isPrint = false, printBudget, roleStates, messages }: ExperienceSectionProps) {
+export function ExperienceSection({ experience, variant, roleStates, messages }: ExperienceSectionProps) {
   const { locale } = useLocale();
-
-  const getText = (text: { es: string; en: string } | string | undefined) => {
-    if (text == null) return "";
-    if (typeof text === "string") return text;
-    return text[locale as keyof typeof text] || text.es;
+  const { projects: portfolio } = useData();
+  const t = messages?.cv;
+  const labels = {
+    readMore: t?.read_more || "Leer más",
+    summary: t?.summary || "Resumen",
+    empty: t?.empty || "Ocultar",
+    read: t?.read || "Leer",
   };
+  const getText = (value?: string | { es: string; en: string } | null) =>
+    typeof value === "string" ? value : value?.[locale] || "";
+  function roleDetails(start: string, end: string | null, location?: string, workMode?: string) {
+    const period = cvDate(start, locale) + " – " + (end ? cvDate(end, locale) : t?.present || "Presente");
+    const duration = !variant && formatDuration(start, end, locale);
+    const workplace = [location, workMode].filter(Boolean).join(" · ");
+    return (
+      <p className="role-date">
+        <span>{period}{duration && <span className="no-print role-duration"> · {duration}</span>}</span>
+        {workplace && <span className="work-location"><span className="work-separator"> · </span>{workplace}</span>}
+      </p>
+    );
+  }
 
-  const labels: CycleLabels = {
-    readMore: messages?.cv?.read_more || "Leer más",
-    summary: messages?.cv?.summary || "Resumen",
-    empty: messages?.cv?.empty || "Vacío",
-    read: messages?.cv?.read || "Leer",
-  };
-  // Unified layout for web and print: left line column, logo column, content column
   return (
-    <section>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: isPrint ? 12 : 20 }}>
-        <Icon name="work_history" size={20} style={{ color: "var(--accent-cyan)" }} />
-        <h2 style={{ fontSize: 14, fontWeight: 700, fontFamily: "var(--font-geist-mono)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)", margin: 0 }}>
-          {messages?.cv?.experience || "Experiencia"}
-        </h2>
-      </div>
-
-      {/* Print uses normal block flow (not flex) so each company block flows
-          around the floated sidebar and goes full-width once past it (page 2). */}
-      <div style={{ display: isPrint ? "block" : "flex", flexDirection: "column", gap: isPrint ? undefined : 18 }}>
-        {experience.map((exp, compIdx) => {
-          const firstRole = exp.roles[0];
-          const lastRole = exp.roles[exp.roles.length - 1];
-          // Roles are authored newest-first, so the company spans from the last
-          // role's start to the first role's end (null end → ongoing).
-          const companyStart = lastRole.start;
-          const companyEnd = rawDate(firstRole.end);
-          const companyDuration = formatDuration(companyStart, companyEnd, locale);
-          return (
-          <div key={exp.company} style={{ pageBreakInside: "avoid", breakInside: "avoid", marginBottom: isPrint ? 9 : 0, display: isPrint ? "flow-root" : undefined }}>
-            <div style={{ display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, alignItems: "start" }}>
-              {/* Logo */}
-              <div style={{ gridColumn: "1 / 2", display: "flex", alignItems: "center", justifyContent: "flex-start" }}>
-                <MaybeLink href={exp.website} company={exp.company} style={{ display: "flex" }}>
-                  {exp.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={exp.logo} alt={`${exp.company} logo`} style={{ width: 34, height: 34, objectFit: "cover", borderRadius: 6, zIndex: 2 }} />
-                  ) : (
-                    <div style={{ width: 34, height: 34, borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-card)", border: "1px solid var(--surface-card-border)", zIndex: 2 }}>
-                      <Icon name="business" size={16} style={{ color: "var(--accent-cyan)" }} />
-                    </div>
-                  )}
-                </MaybeLink>
-              </div>
-
-              <div style={{ gridColumn: "2 / 3" }}>
-                {exp.roles.length > 1 ? (
-                  <>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>
-                        <MaybeLink href={exp.website} company={exp.company}>{exp.company}</MaybeLink>
-                      </h3>
-                      {exp.website && (
-                        <a href={exp.website} target="_blank" rel="noopener noreferrer" title={`Visitar ${exp.company}`} aria-label={`Visitar ${exp.company}`} style={{ textDecoration: "none", color: "var(--accent-cyan)", fontSize: 12 }}>
-                          ↗
-                        </a>
-                      )}
-                    </div>
-
-                    <p style={{ fontSize: isPrint ? 9 : 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "2px 0 4px" }}>{companyStart} – {getText(firstRole.end || messages?.cv?.present || "Presente")}{companyDuration && <span style={{ opacity: 0.75 }}> · ({companyDuration})</span>}{firstRole.location && ` • ${firstRole.location}`}</p>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: 6, position: "relative" }}>
-                      {exp.roles.map((role, idx) => (
-                        <div key={`${exp.company}-${idx}`} style={{ position: "relative", paddingLeft: 0 }}>
-                          {exp.roles.length > 1 && (
-                            <>
-                              <span style={{ position: "absolute", left: -43, top: 6, width: 8, height: 8, borderRadius: "50%", backgroundColor: "var(--accent-cyan)", zIndex: 2 }} />
-                              {idx < exp.roles.length - 1 && (
-                                <div style={{ position: "absolute", left: -40, top: 18, width: 2, height: "calc(100% - 8px)", background: "var(--accent-cyan)", zIndex: 1 }} />
-                              )}
-                            </>
-                          )}
-
-                          <div>
-                            <h4 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>{getText(role.role)}</h4>
-                            <p style={{ fontSize: isPrint ? 9 : 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "2px 0" }}>{role.start} – {getText(role.end || messages?.cv?.present || "Presente")}{(() => { const d = formatDuration(role.start, rawDate(role.end), locale); return d ? <span style={{ opacity: 0.75 }}> · ({d})</span> : null; })()}</p>
-                            <RoleDescription text={getText(role.description)} summary={getText(role.summary)} fontSize={isPrint ? 10.5 : 13} isPrint={isPrint} printBudget={printBudget} roleKey={roleStorageKey(exp.company, role.start)} printState={roleStates?.[roleStorageKey(exp.company, role.start)]} labels={labels} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                      <h3 style={{ fontSize: 15, fontWeight: 800, margin: 0 }}>
-                        <MaybeLink href={exp.website} company={exp.company}>{getText(exp.roles[0].role)}</MaybeLink>
-                      </h3>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", margin: "2px 0 2px" }}>
-                      <p style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)", margin: 0 }}>{exp.company}</p>
-                      {exp.website && (
-                        <a href={exp.website} target="_blank" rel="noopener noreferrer" title={`Visitar ${exp.company}`} aria-label={`Visitar ${exp.company}`} style={{ textDecoration: "none", color: "var(--accent-cyan)", fontSize: 12 }}>
-                          ↗
-                        </a>
-                      )}
-                    </div>
-                    <p style={{ fontSize: isPrint ? 9 : 11, fontFamily: "var(--font-geist-mono)", color: "var(--text-muted)", margin: "0 0 4px" }}>
-                      {exp.roles[0].start} – {getText(exp.roles[0].end || messages?.cv?.present || "Presente")}{companyDuration && <span style={{ opacity: 0.75 }}> · ({companyDuration})</span>}{exp.roles[0].location && ` • ${exp.roles[0].location}`}
-                    </p>
-                    <RoleDescription text={getText(exp.roles[0].description)} summary={getText(exp.roles[0].summary)} fontSize={isPrint ? 10.5 : 13} isPrint={isPrint} printBudget={printBudget} roleKey={roleStorageKey(exp.company, exp.roles[0].start)} printState={roleStates?.[roleStorageKey(exp.company, exp.roles[0].start)]} labels={labels} />
-                  </>
-                )}
-              </div>
+    <section className="career">
+      <h2>{t?.experience || "Experiencia"}</h2>
+      {experience.map(({ company, logo, website, roles }) => {
+        const multiple = roles.length > 1;
+        const sharedLocation = multiple && roles.every(r => r.location === roles[0].location);
+        const sharedMode = multiple && roles.every(r => r.workMode === roles[0].workMode);
+        const start = roles[roles.length - 1].start;
+        const end = rawDate(roles[0].end);
+        const projects = projectLinks[company] || [];
+        const employer = <MaybeLink href={website} company={company}>
+          {company}{website && <span aria-hidden className="no-print"> ↗</span>}
+        </MaybeLink>;
+        return (
+          <article className="employer" key={company}>
+            <div className="company-logo">
+              <MaybeLink href={website} company={company}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {logo ? <img src={logo} alt={company} /> : company[0]}
+              </MaybeLink>
             </div>
-
-            {compIdx < experience.length - 1 && <div style={{ height: 1, background: "var(--surface-card-border)", margin: isPrint ? "5px 0" : "12px 0" }} />}
-          </div>
-          );
-        })}
-      </div>
-  </section>
+            <div>
+              {multiple && <>
+                <h3>{employer}</h3>
+                {roleDetails(start, end, sharedLocation ? roles[0].location : undefined, sharedMode ? roles[0].workMode : undefined)}
+              </>}
+              {roles.map((role, i) => {
+                const key = roleStorageKey(company, role.start);
+                const until = rawDate(role.end);
+                const project = portfolio.find(p => p.id === projects[i]);
+                return (
+                  <div key={key} className={multiple ? "subrole" : "single-role"}>
+                    {multiple ? <h4>{getText(role.role)}</h4> : <>
+                      <h3>{getText(role.role).replace(" | ", "\u00a0| ")}</h3>
+                      <div className="company-name">{employer}</div>
+                    </>}
+                    {roleDetails(role.start, until, sharedLocation ? undefined : role.location, sharedMode ? undefined : role.workMode)}
+                    <RoleDescription key={locale + Boolean(t)} hydrated={Boolean(t)} text={getText(role.description)} summary={getText(role.summary)}
+                      highlights={role.highlights}
+                      roleKey={key} labels={labels} printState={roleStates?.[key]} variant={variant} />
+                    {(!variant || variant === "full") && <div className="keywords">
+                      {role.stack.slice(0, variant === "full" ? undefined : 5).map(word =>
+                        <span key={word}>{word}</span>)}
+                      {!variant && project && <a href={"/projects/#" + project.id}>{project.client} ↗</a>}
+                    </div>}
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        );
+      })}
+    </section>
   );
 }

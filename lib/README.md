@@ -54,7 +54,7 @@ Datos personales y de cabecera (hero).
     "linkedin": "...",
     "github": "...",
     "website": "...",
-    "location": "..."
+    "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" }
   },
   "bio": { "es": "...", "en": "..." },            // bilingüe
   "achievements": [ { "es": "...", "en": "..." } ] // lista bilingüe
@@ -105,6 +105,16 @@ El prefijo (`LIVING CV — actualizado` / `updated`) vive en
 Lista de empresas. Cada empresa agrupa uno o varios `roles` (útil para promociones
 dentro de la misma compañía).
 
+Cada puesto puede incluir la ubicación (`location`) y la modalidad (`workMode`).
+Omite `workMode` para mostrar solo la ubicación. Si todos los puestos de una
+empresa comparten un dato, el CV lo muestra una sola vez junto a la empresa.
+La duración se calcula a partir de las fechas y solo aparece en la web.
+
+En cada puesto, `highlights` indica qué fragmentos de la descripción y del resumen
+aparecen en negrita en la web y el PDF. Copia el texto tal cual, respetando las
+mayúsculas. Usa una cadena para ambos idiomas o un objeto con `es` y `en`.
+Deja la lista vacía si no quieres negritas. Las etiquetas se definen en `stack`.
+
 ```jsonc
 {
   "company": "ETIQMEDIA",
@@ -116,7 +126,9 @@ dentro de la misma compañía).
       "start": "Diciembre 2022",                    // texto libre
       "end": "Enero 2026",                          // null si es el actual
       "current": false,                             // true => rol vigente
-      "location": "Zaragoza, España",
+      "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" },
+      "workMode": { "es": "Híbrido", "en": "Hybrid" },
+      "highlights": ["TensorRT", "VLM", { "es": "3x más rápido", "en": "3x faster" }],
       "description": { "es": "...", "en": "..." },  // bilingüe, detalle largo
       "summary": { "es": "...", "en": "..." },      // bilingüe, resumen corto
       "stack": ["C++", "TensorRT", "..."]           // tecnologías

@@ -6,15 +6,13 @@ import rawData from "./data.json";
 
 type Locale = "es" | "en";
 
-// Helper to extract translated value from bilingual field
-function getTranslated<T extends Record<string, any>>(field: T | string | undefined, locale: Locale): any {
-  if (typeof field === "string") {
-    return field;
-  }
-  if (typeof field === "object" && field !== null) {
-    return field[locale] || field["en"] || field["es"];
-  }
-  return field;
+type LocalizedText = string | Record<Locale, string>;
+
+function getTranslated(field: LocalizedText, locale: Locale): string;
+function getTranslated(field: LocalizedText | undefined, locale: Locale): string | undefined;
+function getTranslated(field: LocalizedText | undefined, locale: Locale) {
+  if (typeof field === "string" || !field) return field;
+  return field[locale] || field.en || field.es;
 }
 
 export function useData() {
@@ -26,6 +24,10 @@ export function useData() {
       ...rawData,
       profile: {
         ...rawData.profile,
+        contact: {
+          ...rawData.profile.contact,
+          location: getTranslated(rawData.profile.contact.location, locale),
+        },
         title: getTranslated(rawData.profile.title, locale),
         motto: getTranslated(rawData.profile.motto, locale),
         bio: getTranslated(rawData.profile.bio, locale),
@@ -43,7 +45,11 @@ export function useData() {
         roles: exp.roles.map((role) => ({
           ...role,
           role: getTranslated(role.role, locale),
+          location: getTranslated(role.location, locale),
+          workMode: "workMode" in role ? getTranslated(role.workMode, locale) : undefined,
           description: getTranslated(role.description, locale),
+          highlights: role.highlights?.map(item => getTranslated(item, locale)),
+          stack: role.stack.map(item => getTranslated(item, locale)),
         })),
       })),
       education: rawData.education.map((edu) => ({
@@ -64,13 +70,8 @@ export function useData() {
         ...skill,
         category: getTranslated(skill.category, locale),
         items: skill.items.map((item) => {
-          // Si es string, devolverlo tal cual
           if (typeof item === "string") return item;
-          // Si tiene propiedades como name/level, devolverlo sin procesar
-          if (typeof item === "object" && ("name" in item || "level" in item)) {
-            return { ...item };
-          }
-          // Si es objeto bilingüe, extraer la traducción
+          if ("name" in item) return item;
           return getTranslated(item, locale);
         }),
       })),
@@ -82,6 +83,7 @@ export function useData() {
       projects: rawData.projects.map((project) => ({
         ...project,
         client: getTranslated(project.client, locale),
+        stack: project.stack.map(item => getTranslated(item, locale)),
         tag: getTranslated(project.tag, locale),
         description: getTranslated(project.description, locale),
         start: typeof project.start === "object" ? getTranslated(project.start, locale) : project.start,

@@ -1,0 +1,72 @@
+@page { size: A4; margin: 12mm; }
+.paper {
+  --ink: #16252d;
+  --secondary: #30424c;
+  --muted: #465e68;
+  --line: #cbd6da;
+  --teal: #096273;
+  color-scheme: light;
+  font-size: 9.5pt;
+  line-height: 1.36;
+  print-color-adjust: exact;
+}
+.sheet {
+  width: 186mm;
+  background: white;
+  margin: auto;
+}
+@media screen {
+  .paper { padding: 8mm 0; overflow-x: auto; }
+  .sheet { box-sizing: content-box; padding: 12mm; min-height: 273mm; box-shadow: var(--shadow-card); }
+  .sheet + .sheet { margin-top: 8mm; }
+}
+@media print {
+  html:has(.paper), body:has(.paper) { background: white; }
+  .sheet { max-width: 100%; }
+  .sheet + .sheet { break-before: page; }
+}
+.paper .identity {
+  --portrait-size: 26mm;
+  column-gap: 6mm;
+  padding: 0 0 2mm;
+}
+.paper .headshot img { border-radius: 50%; width: 100%; }
+.paper .headline h1 { font-size: 24pt; }
+.paper .headline p { font-size: 12pt; margin-top: 2pt; }
+.paper .intro { font-size: 9.5pt; margin: 5pt 0; }
+.paper .contacts { font-size: 8.5pt; gap: 2pt 10pt; }
+.paper .cv-columns { grid-template-columns: minmax(0, 1fr) 56mm; gap: 7mm; margin-top: 5mm; }
+.paper h2 { font-size: 10pt; letter-spacing: .06em; margin-bottom: 8pt; }
+.paper .employer { --logo: 21pt; --gutter: 8pt; break-inside: avoid; }
+.paper .company-logo img { border-radius: 4pt; }
+.paper .employer + .employer { margin-top: 10pt; padding-top: 10pt; }
+.paper .employer h3 { font-size: 12pt; }
+.paper .company-name { font-size: 9.5pt; margin-top: 1pt; }
+.paper .role-date { font-size: 8.75pt; margin: 1.5pt 0 4pt; }
+.paper .role-text { font-size: 10pt; line-height: 1.34; }
+.paper .subrole { --role-gap: 8pt; --role-title-size: 10.5pt; --dot-size: 5pt; }
+.paper .subrole:not(:last-child)::after { width: 1pt; }
+.paper .credentials { font-size: 8.6pt; }
+.paper .credentials section { margin-bottom: 10pt; break-inside: avoid; }
+.paper .credentials section > div + div { margin-top: 6pt; }
+.paper .credentials .study-date { font-size: 8pt; margin-top: 1pt; }
+.paper .credentials h4 { margin-bottom: 1pt; }
+.paper .keywords { gap: 0; margin-top: 5pt; }
+.paper .keywords span { padding: 0; background: none; font: 600 8.5pt/1.45 var(--font-geist-sans), sans-serif; }
+.paper .keywords span:not(:last-child)::after { content: "·"; margin: 0 4pt; }
+.paper .role-text li { margin-top: .25em; }
+.two-page .sheet { min-height: 271mm; display: flex; flex-direction: column; }
+.two-page .cv-columns { grid-template-columns: minmax(0, 1fr) 48mm; gap: 6mm; }
+.two-page .role-text { line-height: 1.32; }
+.two-page .credentials section { margin-bottom: 18pt; }
+.two-page .credentials section > div + div { margin-top: 9pt; }
+.two-page .credentials { font-size: 9.25pt; }
+.two-page .credentials h2 { font-size: 9.5pt; letter-spacing: .02em; gap: .55em; }
+.continuation, .two-page footer { display: flex; align-items: center; justify-content: space-between; }
+.continuation { color: var(--teal); }
+.continuation strong { font-size: 15pt; color: var(--ink); letter-spacing: -.03em; }
+.two-page footer { border-top: 1px solid var(--line); padding-top: 6pt; margin-top: auto; font-size: 8.5pt; color: var(--muted); }
+
+.compact .role-text { line-height: 1.42; }
+.custom .employer + .employer { margin-top: 7pt; padding-top: 7pt; }
+.custom .subrole { --role-gap: 6pt; }

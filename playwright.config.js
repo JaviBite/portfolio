@@ -1,4 +1,6 @@
 const { devices } = require('@playwright/test');
+const port = process.env.PORT || 3000;
+const baseURL = `http://localhost:${port}`;
 
 /** @type {import('@playwright/test').PlaywrightTestConfig} */
 module.exports = {
@@ -11,11 +13,11 @@ module.exports = {
     viewport: { width: 1280, height: 900 },
     actionTimeout: 10_000,
     trace: 'on-first-retry',
-    baseURL: 'http://127.0.0.1:3000'
+    baseURL
   },
   webServer: {
     command: 'npm run build && npm run start',
-    url: 'http://127.0.0.1:3000',
+    url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,
   },

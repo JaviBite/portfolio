@@ -14,12 +14,13 @@ interface Message {
 
 interface CVChatBubbleProps {
   open: boolean;
+  floating?: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
+export function CVChatBubble({ open, onOpenChange, floating = true }: CVChatBubbleProps) {
   const { messages: t } = useLocale();
-  const chatT = t.chat ?? {};
+  const chatT: Partial<NonNullable<typeof t.chat>> = t.chat ?? {};
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -31,14 +32,12 @@ export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [questionsUsed, setQuestionsUsed] = useState(0);
+  const [questionsUsed, setQuestionsUsed] = useState(() => {
+    try { return Number(localStorage.getItem(STORAGE_KEY)) || 0; }
+    catch { return 0; }
+  });
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const saved = parseInt(localStorage.getItem(STORAGE_KEY) ?? "0", 10);
-    setQuestionsUsed(saved);
-  }, []);
 
   useEffect(() => {
     if (open) bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -205,7 +204,7 @@ export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
               flexShrink: 0,
               width: 30,
               height: 30,
-              borderRadius: 8,
+              borderRadius: "var(--radius-button)",
               border: "1px solid var(--surface-card-border)",
               backgroundColor: "transparent",
               color: "var(--text-secondary)",
@@ -306,7 +305,7 @@ export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
               style={{
                 display: "block",
                 padding: "11px 16px",
-                borderRadius: 10,
+                borderRadius: "var(--radius-button)",
                 backgroundColor: "var(--accent-cyan)",
                 color: "#080810",
                 fontWeight: 700,
@@ -331,7 +330,7 @@ export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
                   flex: 1,
                   minWidth: 0,
                   padding: "11px 14px",
-                  borderRadius: 10,
+                  borderRadius: "var(--radius-button)",
                   border: "1px solid var(--surface-card-border)",
                   backgroundColor: "var(--surface-bg, rgba(255,255,255,0.03))",
                   color: "var(--text-primary)",
@@ -354,7 +353,7 @@ export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
                 style={{
                   flexShrink: 0,
                   width: 44,
-                  borderRadius: 10,
+                  borderRadius: "var(--radius-button)",
                   backgroundColor:
                     loading || !input.trim() ? "var(--surface-card)" : "var(--accent-cyan)",
                   color: loading || !input.trim() ? "var(--text-muted)" : "#080810",
@@ -382,17 +381,17 @@ export function CVChatBubble({ open, onOpenChange }: CVChatBubbleProps) {
           bottom: 24,
           right: 24,
           zIndex: 61,
-          width: 56,
-          height: 56,
+          width: 48,
+          height: 48,
           borderRadius: "50%",
           border: "none",
           backgroundColor: "var(--accent-cyan)",
           color: "#080810",
           cursor: "pointer",
-          display: "flex",
+          display: open || floating ? "flex" : "none",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: "0 8px 24px rgba(6, 182, 212, 0.45)",
+          boxShadow: "var(--shadow-card)",
           transition: "transform 0.2s ease",
         }}
         onMouseEnter={(e) => {

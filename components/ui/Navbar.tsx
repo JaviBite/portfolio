@@ -9,13 +9,8 @@ import { useLocale } from "@/i18n/LocaleContext";
 export function Navbar() {
   const { theme, setTheme } = useTheme();
   const { locale, setLocale, messages } = useLocale();
-  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const pathname = usePathname()?.replace(/\/$/, "");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -38,7 +33,7 @@ export function Navbar() {
   ];
 
   return (
-    <header
+    <header className="no-print"
       style={{
         position: "fixed",
         top: 0,
@@ -69,7 +64,7 @@ export function Navbar() {
             fontFamily: "var(--font-geist-mono)",
             fontSize: 14,
             fontWeight: 600,
-            color: "var(--accent-cyan)",
+            color: "var(--accent-ink)",
             textDecoration: "none",
             letterSpacing: "0.05em",
           }}
@@ -84,11 +79,11 @@ export function Navbar() {
               key={href}
               href={href}
               style={{
-                padding: "6px 14px",
-                borderRadius: 6,
+                padding: "6px clamp(6px, 2vw, 14px)",
+                borderRadius: "var(--radius-button)",
                 fontSize: 13,
                 fontWeight: 500,
-                color: pathname === href ? "var(--accent-cyan)" : "var(--text-secondary)",
+                color: pathname === href ? "var(--accent-ink)" : "var(--text-secondary)",
                 textDecoration: "none",
                 backgroundColor: pathname === href ? "var(--accent-cyan-glow)" : "transparent",
                 transition: "all 0.2s ease",
@@ -106,7 +101,7 @@ export function Navbar() {
             title="Switch language"
             style={{
               padding: "5px 10px",
-              borderRadius: 6,
+              borderRadius: "var(--radius-button)",
               border: "1px solid var(--surface-card-border)",
               backgroundColor: "transparent",
               color: "var(--text-secondary)",
@@ -122,14 +117,14 @@ export function Navbar() {
           </button>
 
           {/* Theme toggle */}
-          {mounted && (
+          {messages.nav && (
             <button
               onClick={toggleTheme}
               title="Toggle theme"
               style={{
                 width: 34,
                 height: 34,
-                borderRadius: 6,
+                borderRadius: "var(--radius-button)",
                 border: "1px solid var(--surface-card-border)",
                 backgroundColor: "transparent",
                 color: "var(--text-secondary)",
@@ -141,7 +136,12 @@ export function Navbar() {
                 transition: "all 0.2s ease",
               }}
             >
-              {theme === "dark" ? "☀️" : "🌙"}
+              <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                {theme === "dark" ? <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </> : <path d="M20 14A9 9 0 0 1 10 4a8.6 8.6 0 1 0 10 10Z" />}
+              </svg>
             </button>
           )}
         </div>

@@ -13,7 +13,7 @@ import {
 /**
  * Music easter egg.
  *
- * Click the "Músico" skill badge -> a track plays and a few elements of the CV
+ * Click "Músico" next to the music degree -> a track plays and a few elements of the CV
  * pulse with the beat. The beat is extracted in real time from the audio (bass
  * energy via the Web Audio API), so it reacts to *any* track without us having
  * to know its BPM. The live value is written to the `--beat` CSS custom property
@@ -328,77 +328,25 @@ function StopButton({ onStop }: { onStop: () => void }) {
   );
 }
 
-/**
- * The clickable "Músico" badge. Idle: a soft glow + an occasional nudge invite
- * the click. Active: it pulses with the beat (via `var(--beat)`).
- */
 export function MusicianTrait({ label }: { label: string }) {
   const { active, toggle } = useMusicEasterEgg();
-  const [hovered, setHovered] = useState(false);
   const en = label === "Musician";
-  const title = active
-    ? en
-      ? "Stop the music"
-      : "Parar la música"
-    : en
-      ? "Press play 🎵"
-      : "Dale al play 🎵";
-
-  // Same look as the sibling skill badges, kept inline so it never depends on a
-  // stylesheet reload. The cyan note + soft glow invite the click; when playing
-  // it pulses with the beat (--beat, updated every frame by the provider).
-  const style: CSSProperties = {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 5,
-    padding: "4px 10px",
-    borderRadius: 4,
-    fontSize: 12,
-    lineHeight: 1.4,
-    fontFamily: "var(--font-geist-mono)",
-    cursor: "pointer",
-    position: "relative",
-    color: active || hovered ? "var(--accent-cyan)" : "var(--text-secondary)",
-    backgroundColor: active ? "var(--accent-cyan-glow)" : "var(--surface-card)",
-    border: `1px solid ${active || hovered ? "var(--accent-cyan)" : "var(--surface-card-border)"}`,
-    transition: "color .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .12s ease",
-    boxShadow: active
-      ? "0 0 calc(6px + var(--beat, 0) * 34px) var(--accent-cyan-glow)"
-      : hovered
-        ? "0 0 14px var(--accent-cyan-glow)"
-        : "0 0 8px var(--accent-cyan-glow)",
-    transform: active ? "scale(calc(1 + var(--beat, 0) * 0.2))" : undefined,
-    willChange: active ? "transform" : undefined,
-  };
+  const play = en ? "Play music" : "Reproducir música";
+  const stop = en ? "Stop music" : "Parar la música";
 
   return (
     <button
       type="button"
       onClick={toggle}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className={`musician-trait${active ? " is-playing" : ""}`}
+      className={`no-print musician-trait${active ? " is-playing" : ""}`}
       aria-pressed={active}
-      aria-label={en ? "Musician — toggle music" : "Músico — activar música"}
-      title={title}
-      style={style}
+      aria-label={`${label} — ${active ? stop : play}`}
+      title={active ? stop : play}
     >
-      <span
-        className="musician-trait__note"
-        aria-hidden="true"
-        style={{
-          color: "var(--accent-cyan)",
-          fontSize: 13,
-          lineHeight: 1,
-          display: "inline-block",
-          transformOrigin: "center 70%",
-          transform: active
-            ? "scale(calc(1 + var(--beat, 0) * 0.8)) rotate(calc(var(--beat, 0) * -12deg))"
-            : undefined,
-        }}
-      >
-        {active ? "♫" : "♪"}
-      </span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        {active ? <rect x="5" y="5" width="14" height="14" rx="2" /> :
+          <path d="M20 2 7 5v10.2a5 5 0 0 0-2-.2c-2.2.3-3.8 2-3.5 3.8s2.3 2.8 4.5 2.4S9 19.5 9 18V10l9-2v5.2a5 5 0 0 0-2-.2c-2.2.3-3.8 2-3.5 3.8s2.3 2.8 4.5 2.4S20 17.5 20 16Z" />}
+      </svg>
       {label}
     </button>
   );
@@ -485,16 +433,16 @@ export function MusicianPortrait({ src, alt }: { src: string; alt: string }) {
       className={`no-print portrait-ring${active ? " is-playing" : ""}`}
       style={{
         position: "relative",
-        width: 160,
-        height: 160,
+        width: "var(--portrait-size, 160px)",
+        height: "var(--portrait-size, 160px)",
         borderRadius: "50%",
-        border: "3px solid var(--accent-cyan)",
+        border: "1px solid var(--surface-card-border)",
         backgroundColor: "var(--surface-card)",
         flexShrink: 0,
         transition: "box-shadow .12s ease",
         boxShadow: active
           ? "0 0 calc(18px + var(--beat, 0) * 54px) rgba(75, 196, 217, calc(0.3 + var(--beat, 0) * 0.5))"
-          : "0 0 24px rgba(75, 196, 217, 0.30)",
+          : "0 5px 16px rgba(0, 0, 0, 0.06)",
         transform: active ? "scale(calc(1 + var(--beat, 0) * 0.08))" : undefined,
       }}
     >

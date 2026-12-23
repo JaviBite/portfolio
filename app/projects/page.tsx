@@ -45,7 +45,7 @@ type ProjectItem = ReturnType<typeof useData>["projects"][number];
 
 type SectionKey = "empresa" | "personal";
 
-const SECTION_TABS: { key: SectionKey; labelKey: string; fallback: string }[] = [
+const SECTION_TABS: { key: SectionKey; labelKey: "tab_enterprise" | "tab_personal"; fallback: string }[] = [
   { key: "empresa", labelKey: "tab_enterprise", fallback: "Empresa" },
   { key: "personal", labelKey: "tab_personal", fallback: "Personal" },
 ];
@@ -66,7 +66,7 @@ function SectionNav({ active, onSelect }: { active: SectionKey; onSelect: (key: 
         display: "inline-flex",
         padding: 4,
         borderRadius: 999,
-        border: "2px solid var(--surface-card-border)",
+        border: "1px solid var(--surface-card-border)",
         backgroundColor: "var(--surface-card)",
         boxShadow: "0 4px 16px rgba(0,0,0,0.06)",
         flexShrink: 0,
@@ -127,9 +127,8 @@ function SectionNav({ active, onSelect }: { active: SectionKey; onSelect: (key: 
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   const color = projectColors[project.id] ?? "var(--accent-cyan)";
+  const ink = `color-mix(in srgb, ${color} 42%, var(--text-primary))`;
   const iconData = projectIcons[project.id] ?? { icon: "settings" };
-  const gridSpan = project.gridSpan ?? 5;
-  const gridRowSpan = project.gridRowSpan ?? 1;
   const demoPercentage = project.demoPercentage ?? 50;
   const layout = project.layout ?? "horizontal-right";
   const showDemo = hasProjectDemo(project);
@@ -148,7 +147,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         style={{
           flex: 1,
           minHeight: 320,
-          borderRadius: 4,
+          borderRadius: "var(--radius-card)",
           border: "2px dashed var(--surface-card-border)",
           backgroundColor: "transparent",
           display: "flex",
@@ -190,7 +189,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             alignItems: "center",
             gap: 7,
             padding: "3px 10px",
-            borderRadius: 2,
+            borderRadius: "var(--radius-tag)",
             fontSize: 10,
             fontFamily: "var(--font-geist-mono)",
             fontWeight: 700,
@@ -235,8 +234,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   const cardStyle: React.CSSProperties = {
     flex: 1,
     backgroundColor: "var(--surface-card)",
-    border: "2px solid var(--surface-card-border)",
-    borderRadius: 4,
+    border: "1px solid var(--surface-card-border)",
+    borderRadius: "var(--radius-card)",
     padding: 0,
     position: "relative",
     overflow: "hidden",
@@ -248,7 +247,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
     gridTemplateRows: showDemo ? layoutConfig.rows : "1fr",
     gridTemplateAreas: showDemo ? layoutConfig.areas : '"info"',
     gap: 0,
-    boxShadow: "4px 4px 0px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06)",
+    boxShadow: "var(--shadow-card)",
   };
 
   return (
@@ -257,13 +256,13 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       style={cardStyle}
       onMouseEnter={(e) => {
         const el = e.currentTarget as HTMLDivElement;
-        el.style.transform = "scale(1.02)";
-        el.style.boxShadow = "6px 6px 0px rgba(0,0,0,0.12), 0 12px 32px rgba(0,0,0,0.1)";
+        el.style.transform = "translateY(-3px)";
+        el.style.boxShadow = "0 12px 32px rgba(0,0,0,0.1)";
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget as HTMLDivElement;
         el.style.transform = "scale(1)";
-        el.style.boxShadow = "4px 4px 0px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06)";
+        el.style.boxShadow = "var(--shadow-card)";
       }}
     >
       <div style={{ gridArea: "info", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "32px", position: "relative", overflow: "hidden" }}>
@@ -298,8 +297,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                   fontSize: 28,
                   padding: "8px",
                   backgroundColor: "var(--bg)",
-                  borderRadius: 2,
-                  border: "2px solid var(--surface-card-border)",
+                  borderRadius: "var(--radius-card)",
+                  border: "1px solid var(--surface-card-border)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -314,13 +313,13 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                   style={{
                     display: "block",
                     padding: "2px 8px",
-                    borderRadius: 2,
+                    borderRadius: "var(--radius-tag)",
                     fontSize: 10,
                     fontFamily: "var(--font-geist-mono)",
                     fontWeight: 700,
                     letterSpacing: "0.12em",
-                    color: color,
-                    border: `2px solid ${color}`,
+                    color: ink,
+                    border: `1px solid ${color}`,
                     opacity: 0.8,
                     marginBottom: 4,
                     width: "fit-content",
@@ -372,15 +371,15 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 alignItems: "center",
                 gap: 7,
                 padding: "7px 13px",
-                borderRadius: 3,
+                borderRadius: "var(--radius-button)",
                 fontSize: 12,
                 fontWeight: 700,
                 fontFamily: "var(--font-geist-mono)",
                 letterSpacing: "0.04em",
                 textTransform: "uppercase",
-                color: color,
+                color: ink,
                 backgroundColor: "transparent",
-                border: `2px solid ${color}`,
+                border: `1px solid ${color}`,
                 cursor: "pointer",
                 width: "fit-content",
                 transition: "background-color 0.2s ease, color 0.2s ease",
@@ -391,7 +390,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = "transparent";
-                e.currentTarget.style.color = color;
+                e.currentTarget.style.color = ink;
               }}
             >
               <Icon name="play_circle" size={18} />
@@ -407,15 +406,15 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               alignItems: "center",
               gap: 7,
               padding: "7px 13px",
-              borderRadius: 3,
+              borderRadius: "var(--radius-button)",
               fontSize: 12,
               fontWeight: 700,
               fontFamily: "var(--font-geist-mono)",
               letterSpacing: "0.04em",
               textTransform: "uppercase",
-              color: color,
+              color: ink,
               backgroundColor: "transparent",
-              border: `2px solid ${color}`,
+              border: `1px solid ${color}`,
               width: "fit-content",
               textDecoration: "none",
               cursor: enabled ? "pointer" : "not-allowed",
@@ -430,7 +429,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             const hoverOut = (e: React.MouseEvent<HTMLElement>) => {
               if (!enabled) return;
               e.currentTarget.style.backgroundColor = "transparent";
-              e.currentTarget.style.color = color;
+              e.currentTarget.style.color = ink;
             };
             return enabled ? (
               <a
@@ -465,12 +464,12 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               key={tech}
               style={{
                 padding: "3px 10px",
-                borderRadius: 2,
+                borderRadius: "var(--radius-tag)",
                 fontSize: 11,
                 fontFamily: "var(--font-geist-mono)",
                 color: "var(--text-muted)",
                 backgroundColor: "var(--bg)",
-                border: "2px solid var(--surface-card-border)",
+                border: "1px solid var(--surface-card-border)",
               }}
             >
               {tech}
@@ -559,7 +558,7 @@ export default function ProjectsPage() {
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontSize: 11,
-                color: "var(--accent-cyan)",
+                color: "var(--accent-ink)",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 marginBottom: 12,

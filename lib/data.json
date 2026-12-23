@@ -1,9 +1,9 @@
 {
   "profile": {
-    "name": "JAVIER GIMÉNEZ GARCÉS",
+    "name": "Javier Giménez Garcés",
     "title": {
-      "es": "Ingeniero Informático",
-      "en": "Computer Science Engineer"
+      "es": "Senior AI Engineer · Computer Vision & IA generativa",
+      "en": "Senior AI Engineer · Computer Vision & Generative AI"
     },
     "birthDate": "25-08-1998",
     "portrait": "/portrait.jpg",
@@ -27,11 +27,11 @@
       "linkedin": "https://linkedin.com/in/jgimenez",
       "github": "https://github.com/javiergimenez",
       "website": "https://javigg-portfolio.vercel.app/",
-      "location": "Zaragoza, España"
+      "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" }
     },
     "bio": {
-      "es": "Soy un chico muy curioso, organizado e interesado por el aprendizaje automático, la informática gráfica y visión por computador, así como la realidad virtual o aumentada.",
-      "en": "I'm a curious, organized guy interested in machine learning, computer graphics, computer vision, virtual and augmented reality."
+      "es": "Diseño y despliego sistemas de inteligencia artificial en producción. Trabajo en visión por computador, optimización de modelos y agentes que consultan documentación técnica.",
+      "en": "I design and deploy AI systems in production. My work spans computer vision, model optimization and agents that retrieve answers from technical documentation."
     },
     "achievements": [
       {
@@ -62,18 +62,20 @@
           "start": "Julio 2026",
           "end": null,
           "current": true,
-          "location": "Zaragoza, España (Remote)",
+          "location": { "es": "Madrid, España", "en": "Madrid, Spain" },
+          "workMode": { "es": "Remoto", "en": "Remote" },
+          "highlights": ["RAG", "Azure AI Search", "Copilot Studio", "Power BI"],
           "description": {
             "es": "Participé en actividades de preventa y en el desarrollo de un agente documental de RAG para el sector de dispositivos médicos. - Apoyé al equipo de solution engineering para distintos clientes, preparando propuestas y soluciones para RFPs y participando en reuniones con clientes. - Lideré la entrega del proyecto cuando parte del equipo cayó, asumiendo el diseño y la implementación end-to-end. Diseñé el pipeline RAG sobre SharePoint con Azure AI Search, orquestado con MAF (Microsoft Agent Framework) e integrado en Copilot Studio mediante Power Automate y Microsoft Foundry. Evalué el agente en Foundry con un golden dataset y revisión humana, añadí observabilidad con Azure Monitor y desarrollé el dashboard técnico en Azure y el operativo en Power BI. - Di soporte en un proyecto de una aplicación de accesibilidad para que personas ciegas pudieran votar en elecciones, ayudando a resolver problemas de la aplicación para una administración pública.",
             "en": "Contributed to pre-sales activities and to the development of an agentic document RAG system for the medical-devices sector. - Supported the solution engineering team across different clients, preparing proposals and solutions for RFPs and taking part in client meetings. - Led delivery when part of the project team dropped, taking ownership of the end-to-end design and implementation. Designed the RAG pipeline on SharePoint with Azure AI Search, orchestrated with MAF (Microsoft Agent Framework) and integrated into Copilot Studio via Power Automate and Microsoft Foundry. Evaluated the agent in Foundry with a golden dataset and human review, added observability with Azure Monitor, and built the technical dashboard in Azure and the operational dashboard in Power BI. - Supported an accessibility app project for a public administration, helping resolve issues in an app that enabled blind people to vote in elections."
           },
           "summary": {
-            "es": "Lideré la entrega de un proyecto RAG documental agente para dispositivos médicos (SharePoint, Azure AI Search, MAF, Copilot Studio/Foundry) con evaluación y observabilidad; dashboards en Azure y Power BI, y preventa/RFPs.",
-            "en": "Led delivery of an agentic document RAG project for the medical-devices sector (SharePoint, Azure AI Search, MAF, Copilot Studio/Foundry) with evaluation and observability; Azure and Power BI dashboards, plus pre-sales/RFPs."
+            "es": "Lideré la entrega de un agente RAG para consultar documentación de dispositivos médicos (SharePoint, Azure AI Search, MAF, Copilot Studio y Foundry), con evaluación, observabilidad y paneles en Azure y Power BI. Como parte del equipo de Solution Engineering, apoyé la preventa preparando respuestas a RFPs y ayudé a resolver incidencias en una aplicación de visión por computador que facilita el voto a personas ciegas.",
+            "en": "Led delivery of a RAG agent for querying medical device documentation (SharePoint, Azure AI Search, MAF, Copilot Studio and Foundry), with evaluation, observability and dashboards in Azure and Power BI. As part of the Solution Engineering team, I supported pre-sales by preparing RFP responses and helped resolve issues in a computer vision app that enables blind people to vote."
           },
           "stack": [
             "RAG",
-            "Agentes",
+            { "es": "Agentes", "en": "Agents" },
             "MAF",
             "Azure AI Search",
             "Copilot Studio",
@@ -99,7 +101,9 @@
           "start": "Enero 2026",
           "end": "Junio 2026",
           "current": false,
-          "location": "Zaragoza, España (Hibrido)",
+          "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" },
+          "workMode": { "es": "Híbrido", "en": "Hybrid" },
+          "highlights": ["RAG", "OpenVINO"],
           "description": {
             "es": "Diseño de propuestas y arquitecturas de IA en preventa. - Propuesta de IA (RAG + Computer Vision) para el departamento de seguridad de una administración provincial, aprobada y actualmente en ejecución. - Diseño técnico de un partnership con una importante productora (indexación audiovisual con IA, generación de contenido y visión espacial). - Arquitecturas multi-agente, IA on-edge integrada en hardware y optimización de modelos (Intel OpenVINO, CompactifAI). - Soporte técnico en reuniones comerciales, licitaciones públicas (Elkartek, Horizon) y mentoría de onboarding.",
             "en": "Design of AI pre-sales proposals and architectures. - AI proposal (RAG + Computer Vision) for the security department of a provincial administration, approved and currently in execution. - Technical design of a partnership with a major media producer (AI-based audiovisual indexing, content generation and spatial vision). - Multi-agent architectures, on-edge AI embedded in hardware and model optimization (Intel OpenVINO, CompactifAI). - Technical support in sales meetings, public tenders (Elkartek, Horizon) and onboarding mentoring."
@@ -111,7 +115,7 @@
           "stack": [
             "LLM",
             "RAG",
-            "Agentes",
+            { "es": "Agentes", "en": "Agents" },
             "Computer Vision",
             "OpenVINO"
           ]
@@ -131,14 +135,16 @@
           "start": "Diciembre 2022",
           "end": "Enero 2026",
           "current": false,
-          "location": "Zaragoza, España (Hibrido)",
+          "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" },
+          "workMode": { "es": "Híbrido", "en": "Hybrid" },
+          "highlights": ["TensorRT", "VLM", { "es": "3x más rápido", "en": "3x faster" }],
           "description": {
             "es": "Gestión del departamento de vídeo/imagen e innovación en visión por computador. - Optimización extrema: integración de TensorRT en servidores críticos y desarrollo de un servidor de inferencia VLM (Visual Language Model) en C++ basado en llama.cpp, 3x más rápido que las implementaciones en Python. - Liderazgo técnico en proyectos y PoCs: detección de errantes en residencias para una administración pública, análisis de cambios urbanos en ortofotografías, detección de atascos logísticos (Würth) y tracking multicámara en parkings con homografía para una planta de automoción. - Media e IA generativa: generación automática de contenido con reencuadre inteligente (verticalización con trayectorias suavizadas) para clientes del sector audiovisual, y minutado/análisis de audiencias TDT. - Estandarización con Label Studio y documentación técnica en Confluence.",
             "en": "Management of the video/image and computer vision innovation department. - Extreme optimization: TensorRT integration in critical servers and development of a VLM (Visual Language Model) inference server in C++ based on llama.cpp, 3x faster than Python implementations. - Technical leadership in projects and PoCs: wandering-resident detection in care homes for a public administration, urban change analysis in orthophotos, logistics congestion detection (Würth) and multi-camera parking tracking via homography for an automotive plant. - Media and generative AI: automatic content generation with intelligent reframing (verticalization with smoothed trajectories) for audiovisual-sector clients, plus TDT audience analysis. - Standardization with Label Studio and technical documentation in Confluence."
           },
           "summary": {
-            "es": "Gestión del departamento de visión por computador e innovación: optimización extrema en C++/TensorRT, liderazgo de PoCs y media con IA generativa.",
-            "en": "Lead of the computer vision and innovation department: extreme C++/TensorRT optimization, PoC leadership and generative-AI media."
+            "es": "Responsable del departamento de imagen. Lideré proyectos de visión por computador e IA generativa, integré TensorRT y desarrollé un servidor de inferencia VLM en C++ con llama.cpp, 3x más rápido que las implementaciones en Python.",
+            "en": "Led the imaging department. Managed computer vision and generative AI projects, integrated TensorRT and developed a C++ VLM inference server using llama.cpp that was 3x faster than Python implementations."
           },
           "stack": [
             "C++",
@@ -158,7 +164,9 @@
           "start": "Febrero 2022",
           "end": "Diciembre 2022",
           "current": false,
-          "location": "Zaragoza, España",
+          "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" },
+          "workMode": { "es": "Híbrido", "en": "Hybrid" },
+          "highlights": ["ONNX", "OCR", "CI/CD"],
           "description": {
             "es": "Diseño y desarrollo de los motores de procesamiento y la infraestructura backend de visión artificial. - Motores core en C++/OpenCV (VideoProcessor) y servidores de alto rendimiento (ONNX) para reconocimiento facial, detección de objetos, OCR y embeddings visuales. - Infraestructura: CI/CD con Jenkins, librería de comunicaciones por sockets en C++ y base del sistema de búsqueda semántica de imágenes. - Algoritmos de visión: lectura de códigos (QR/barras), detección de banners y procesamiento de colorimetría para la indexación de vídeo.",
             "en": "Design and development of the processing engines and backend infrastructure for computer vision. - Core engines in C++/OpenCV (VideoProcessor) and high-performance servers (ONNX) for facial recognition, object detection, OCR and visual embeddings. - Infrastructure: CI/CD with Jenkins, a C++ socket communications library and the foundation of the semantic image search system. - Vision algorithms: code reading (QR/barcode), banner detection and colorimetry processing for video indexing."
@@ -191,7 +199,8 @@
           "start": "Febrero 2021",
           "end": "Junio 2021",
           "current": false,
-          "location": "Zaragoza, España",
+          "location": { "es": "Zaragoza, España", "en": "Zaragoza, Spain" },
+          "highlights": ["Detectron2", "SiamRPN++"],
           "description": {
             "es": "Grupo de investigación Graphics and Imaging Lab. - Procesado de vídeos de cocina con detección y clasificación de objetos mediante deep learning (Detectron2). - Implementación de un sistema de seguimiento (tracking) de objetos basado en SiamRPN++ combinando detección y seguimiento.",
             "en": "Graphics and Imaging Lab research group. - Processing of cooking videos with object detection and classification via deep learning (Detectron2). - Implementation of an object tracking system based on SiamRPN++ combining detection and tracking."
@@ -237,6 +246,7 @@
       "location": "Zaragoza, España"
     },
     {
+      "id": "music",
       "institution": "Conservatorio Profesional de Música de Zaragoza",
       "degree": {
         "es": "Grado Profesional de Música",
@@ -274,7 +284,7 @@
         "en": "Google Cloud Professional Data Engineer"
       },
       "issuer": "Google Cloud",
-      "issuerMark": "G",
+      "issuerLogo": "/logos/google-cloud.png",
       "url": "https://www.credly.com/badges/ee02b199-138d-4fb0-8e84-9c100ac88d76/public_url"
     }
   ],
@@ -853,7 +863,7 @@
       },
       "stack": [
         "RAG",
-        "Agentes",
+        { "es": "Agentes", "en": "Agents" },
         "MAF",
         "Azure AI Search",
         "Copilot Studio",
